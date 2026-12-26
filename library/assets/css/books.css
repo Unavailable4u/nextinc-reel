@@ -41,27 +41,99 @@
 /* ---- reader ---- */
 .bk-view{position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
 .bk-view:focus-visible,.bk button:focus-visible,.bk a:focus-visible{outline:3px solid var(--bk-red);outline-offset:2px}
-.bk-stage{position:absolute;top:0;height:660px;transform-origin:0 0;perspective:2200px}
-.bk-spread{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.25,1)}
-.bk-slot{position:absolute;top:0;width:440px;height:660px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.bk-stage{position:absolute;top:0;height:660px;transform-origin:0 0;perspective:2600px}
+.bk-spread{position:absolute;inset:0;transform-origin:0 0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.bk-slot{position:absolute;top:0;width:440px;height:660px;transform-style:preserve-3d}
 .bk-left{left:0}
 .bk-right{left:440px}
-.bk-slot.is-empty{box-shadow:none}
+.bk-slot.is-empty>*{display:none}
 .is-single .bk-left{display:none}
 .is-single .bk-right{left:0}
+.bk-slot i,.bk-leaf i,.bk-blob{font-style:normal}
+.bk-box{position:absolute;inset:0}
+.bk-measure{position:absolute;left:0;top:0;width:440px;height:660px;visibility:hidden}
+.bk-measure .bk-page,.bk-reader .bk-face .bk-page,.bk-reader .bk-box .bk-page{text-rendering:geometricPrecision}
+
+/* paper: the outer corners are eased */
+.bk-reader .bk-right .bk-page,.bk-reader .bk-face .bk-page{border-radius:2px 7px 7px 2px}
+.bk-reader .bk-left .bk-page,.bk-reader .bk-face--back .bk-page,.bk-reader .is-mirror .bk-face .bk-page{border-radius:7px 2px 2px 7px}
+.bk-reader .is-mirror .bk-face--back .bk-page{border-radius:2px 7px 7px 2px}
+
+/* a hardcover: rounded corners, the hinge groove beside the spine, a soft sheen on the cloth */
+.bk-reader .bk-page.bk-page--cover{border-radius:5px 16px 16px 5px;background:var(--cloth)}
+.bk-reader .is-end .bk-page--cover,.bk-reader .bk-face--back .bk-page--cover{border-radius:16px 5px 5px 16px}
+.bk-reader .bk-page--cover::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.20) 9px,rgba(0,0,0,.12) 20px,rgba(0,0,0,.38) 27px,rgba(255,255,255,.16) 33px,transparent 40px),
+    linear-gradient(118deg,rgba(255,255,255,.14),transparent 38%,transparent 66%,rgba(0,0,0,.24));
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.22),inset 0 -3px 3px rgba(0,0,0,.4),inset -3px 0 3px rgba(0,0,0,.28)}
+.bk-reader .is-end .bk-page--cover::after,.bk-reader .bk-face--back .bk-page--cover::after{
+  background:
+    linear-gradient(270deg,rgba(255,255,255,.10),rgba(255,255,255,.20) 9px,rgba(0,0,0,.12) 20px,rgba(0,0,0,.38) 27px,rgba(255,255,255,.16) 33px,transparent 40px),
+    linear-gradient(242deg,rgba(255,255,255,.14),transparent 38%,transparent 66%,rgba(0,0,0,.24));
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.22),inset 0 -3px 3px rgba(0,0,0,.4),inset 3px 0 3px rgba(0,0,0,.28)}
+
+/* ---- the open book: a board under each side and the edges of the pages on it ---- */
+.bk-case,.bk-stack{position:absolute;pointer-events:none;display:block}
+.bk-case{top:-11px;bottom:-13px;background:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.28)),var(--cloth);transform:translateZ(-8px);
+  box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 2px rgba(0,0,0,.45)}
+.bk-right .bk-case{left:0;right:-24px;border-radius:0 16px 16px 0}
+.bk-left .bk-case{left:-24px;right:0;border-radius:16px 0 0 16px}
+.bk-stack{top:2px;bottom:-6px;transform:translateZ(-4px);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.bk-right .bk-stack{left:0;right:calc(var(--stack,8px) * -1);border-radius:0 9px 9px 0;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(90,70,40,.18) 2px 3px),repeating-linear-gradient(90deg,#EFE8D8 0 2px,#C9BB9C 2px 3px)}
+.bk-left .bk-stack{left:calc(var(--stack,8px) * -1);right:0;border-radius:9px 0 0 9px;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(90,70,40,.18) 2px 3px),repeating-linear-gradient(270deg,#EFE8D8 0 2px,#C9BB9C 2px 3px)}
+.is-cover>.bk-case,.is-cover>.bk-stack{display:none}
+
+/* ---- the closed book: two boards, the page block between them, --t pixels thick ---- */
+.bk-solid{display:none;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.is-cover>.bk-solid{display:block}
+.bk-board,.bk-edge{position:absolute;display:block}
+.bk-board{inset:0;border-radius:5px 16px 16px 5px;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),var(--cloth)}
+.is-end .bk-board{border-radius:16px 5px 5px 16px}
+.bk-board--front{transform:translateZ(calc(var(--k) * -1.5px))}
+.bk-board--back{transform:translateZ(calc(var(--t,72) * -1px + var(--k) * 1.5px))}
+.bk-board--back[style="--k:0"]{box-shadow:0 20px 30px rgba(0,0,0,.5)}
+.bk-board--front[style="--k:1"]{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),var(--cloth)}
+.bk-edge{transform-origin:0 0}
+.bk-edge--spine{left:0;top:0;width:calc(var(--t,72) * 1px);height:660px;transform:rotateY(90deg);
+  background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 35%,rgba(0,0,0,.45)),var(--cloth)}
+.is-end .bk-edge--spine{left:440px}
+.bk-edge--fore{left:429px;top:11px;width:calc(var(--t,72) * 1px - 18px);height:638px;transform:translateZ(-9px) rotateY(90deg);
+  background:linear-gradient(rgba(0,0,0,.05),transparent 30%,rgba(0,0,0,.22)),repeating-linear-gradient(90deg,#F1EBDD 0 2px,#C7B898 2px 3px)}
+.is-end .bk-edge--fore{left:11px}
+.bk-edge--head,.bk-edge--tail{left:4px;width:425px;height:calc(var(--t,72) * 1px - 18px);transform:translateZ(-9px) rotateX(-90deg);
+  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30px),repeating-linear-gradient(0deg,#EDE6D5 0 2px,#BFAF8D 2px 3px)}
+.is-end .bk-edge--head,.is-end .bk-edge--tail{left:11px;background:linear-gradient(270deg,rgba(0,0,0,.35),transparent 30px),repeating-linear-gradient(0deg,#EDE6D5 0 2px,#BFAF8D 2px 3px)}
+.bk-edge--head{top:11px}
+.bk-edge--tail{top:649px}
+
 /* the fold in the middle */
-.bk-reader:not(.is-single) .bk-left:not(.is-empty)::after,
-.bk-reader:not(.is-single) .bk-right:not(.is-empty)::after{content:"";position:absolute;top:0;bottom:0;width:36px;pointer-events:none}
-.bk-reader:not(.is-single) .bk-left:not(.is-empty)::after{right:0;background:linear-gradient(to left,rgba(0,0,0,.18),transparent)}
-.bk-reader:not(.is-single) .bk-right:not(.is-empty)::after{left:0;background:linear-gradient(to right,rgba(0,0,0,.18),transparent)}
-.bk-leaf{position:absolute;top:0;width:440px;height:660px;transform-style:preserve-3d;pointer-events:none;z-index:2}
-.bk-leaf.is-fwd{left:440px;transform-origin:left center}
-.bk-leaf.is-back{left:0;transform-origin:right center}
-.is-single .bk-leaf{left:0}
-.bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 24px rgba(0,0,0,.25)}
+.bk-reader:not(.is-single) .bk-slot:not(.is-cover) .bk-box::after,
+.bk-gutter{content:"";position:absolute;top:0;bottom:0;width:42px;pointer-events:none}
+.bk-reader:not(.is-single) .bk-left:not(.is-cover) .bk-box::after,.bk-gutter--right{right:0;background:linear-gradient(to left,rgba(40,24,10,.28),rgba(40,24,10,.08) 45%,transparent)}
+.bk-reader:not(.is-single) .bk-right:not(.is-cover) .bk-box::after,.bk-gutter--left{left:0;background:linear-gradient(to right,rgba(40,24,10,.28),rgba(40,24,10,.08) 45%,transparent)}
+.bk-gutter{display:block}
+
+/* ---- the turning leaf ---- */
+.bk-leaf{position:absolute;top:0;width:0;height:660px;transform-style:preserve-3d;pointer-events:none}
+.bk-strip{position:absolute;left:0;top:0;height:660px;transform-style:preserve-3d;transform-origin:0 50%}
+.is-mirror .bk-strip{transform-origin:100% 50%}
+.bk-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .bk-face--back{transform:rotateY(180deg)}
-.bk-face--back.is-empty{background:#F7F3EA}
-.bk-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:20px}
+.bk-face.is-empty{background:#F7F3EA}
+.bk-shade{position:absolute;inset:0;display:block}
+.is-board .bk-face{border-radius:5px 16px 16px 5px}
+.is-board .bk-face.is-empty{background:#D8CDB6}
+.is-board .bk-face--back{transform:rotateY(180deg) translateZ(9px);border-radius:16px 5px 5px 16px}
+.is-board.is-mirror .bk-face{border-radius:16px 5px 5px 16px}
+.is-board.is-mirror .bk-face--back{border-radius:5px 16px 16px 5px}
+.bk-ply{position:absolute;inset:0;display:block;border-radius:5px 16px 16px 5px;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),var(--cloth)}
+.is-board.is-mirror .bk-ply{border-radius:16px 5px 5px 16px}
+.bk-blob{position:absolute;top:0;height:660px;display:block;opacity:0;pointer-events:none;transform:translateZ(.4px);
+  background:linear-gradient(90deg,transparent,#1B0F08 30%,#1B0F08 70%,transparent)}
+.bk-bar{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:20px}
 .bk-bar button,.bk-bar a{font:16px var(--bk-serif);color:inherit;background:transparent;border:1px solid currentColor;border-radius:2px;padding:8px 14px;cursor:pointer;text-decoration:none}
 .bk-bar button:disabled{opacity:.35;cursor:default}
 .bk-count{min-width:12em;text-align:center;font-style:italic}
@@ -85,15 +157,29 @@
 .bk-library h1{margin:0;font-size:clamp(28px,5vw,44px)}
 .bk-library header p{margin:6px 0 0;font-style:italic;color:#B9AF9D}
 /* auto margins centre the row and still let it scroll on a phone */
-.bk-shelf{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:28px 12px 0;margin-top:20px;border-bottom:12px solid #3A2A1E}
-.bk .bk-spine{flex:0 0 auto;width:58px;height:200px;padding:8px 0;cursor:pointer;background:var(--cloth);color:var(--foil);
-  border:0;border-radius:4px 4px 0 0;box-shadow:inset 8px 0 12px -8px rgba(255,255,255,.35),inset -10px 0 14px -8px rgba(0,0,0,.6);
-  font:700 13px var(--bk-serif);transition:transform .25s}
+.bk-shelf{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;padding:44px 12px 0;margin-top:8px;border-bottom:14px solid #3A2A1E;
+  box-shadow:inset 0 -14px 14px -12px rgba(0,0,0,.7)}
+/* a standing book: its head seen from a little above (boards and page edges), then the rounded spine with two raised bands */
+.bk .bk-spine{position:relative;flex:0 0 auto;width:58px;height:206px;margin-top:12px;padding:16px 0 14px;cursor:pointer;color:var(--foil);
+  border:0;border-radius:9px 9px 4px 4px / 6px 6px 3px 3px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.12) 14%,rgba(255,255,255,.22) 33%,rgba(255,255,255,.04) 55%,rgba(0,0,0,.28) 80%,rgba(0,0,0,.6)),
+    var(--cloth);
+  box-shadow:inset 0 3px 2px -1px rgba(255,255,255,.3),inset 0 -5px 5px -2px rgba(0,0,0,.55),6px 0 9px -3px rgba(0,0,0,.6);
+  font:700 13px var(--bk-serif);transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.bk .bk-spine::before{content:"";position:absolute;left:1px;right:1px;bottom:calc(100% - 3px);height:13px;pointer-events:none;
+  border:solid var(--cloth);border-width:2px 4px 0;border-radius:5px 5px 0 0;
+  background:linear-gradient(rgba(0,0,0,.35),transparent),repeating-linear-gradient(90deg,#EFE8D8 0 2px,#C3B392 2px 3px)}
+.bk .bk-spine::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    linear-gradient(transparent 17px,rgba(255,255,255,.3) 18px,var(--foil) 19px,rgba(0,0,0,.45) 21px,transparent 24px),
+    linear-gradient(0deg,transparent 15px,rgba(0,0,0,.45) 16px,var(--foil) 18px,rgba(255,255,255,.3) 19px,transparent 21px);
+  opacity:.7}
 .bk-spine:first-child{margin-left:auto}
 .bk-spine:last-child{margin-right:auto}
-.bk-spine span{display:inline-block;writing-mode:vertical-rl;max-height:184px;overflow:hidden;white-space:nowrap}
+.bk-spine span{display:inline-block;writing-mode:vertical-rl;max-height:156px;margin-top:12px;overflow:hidden;white-space:nowrap}
 .bk-spine:hover{transform:translateY(-8px)}
-.bk-spine[aria-pressed="true"]{transform:translateY(-22px)}
+.bk-spine[aria-pressed="true"]{transform:translateY(-20px)}
 @media (prefers-reduced-motion:reduce){.bk .bk-spine{transition:none}}
 
 /* ---- the book beside a project's figures ---- */

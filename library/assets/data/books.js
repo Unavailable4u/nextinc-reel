@@ -1,6 +1,6 @@
 /* BOOK EXTRAS. Everything else in a book comes from projects.js, films.js and team.js.
    Per project slug, all optional:
-     spine      { cloth, ink }      colours of the spine on the shelf and of the drawn cover
+     spine      { cloth, ink, thick }  colours of the spine on the shelf and of the drawn cover; how thick the book is (px)
      painted    true                this book has covers made by `npm run lib:covers`
      skipCover  true                do not print the project's cover.webp as a figure
      figures    [{ src, alt, caption }]   added after the project's own gallery
@@ -13,7 +13,7 @@ window.NEXT = window.NEXT || {};
   NEXT.books = {
     "mini-me": {
       painted: true,
-      spine: { cloth: "#0D0D0D", ink: "#E9E2D4" },
+      spine: { cloth: "#0D0D0D", ink: "#E9E2D4", thick: 104 },
       skipCover: true,
       posters: { "mini-me-chat-film": "assets/books/shots/mini-me/01-chat.png" },
       figures: [
@@ -25,12 +25,12 @@ window.NEXT = window.NEXT || {};
         shot("mini-me", "06-build.png", "Build: a code editor beside the chat")
       ]
     },
-    "spherex-blink": { painted: true, spine: { cloth: "#24307A", ink: "#E8B04A" } },
-    "minilocker": { painted: true, spine: { cloth: "#DABD9B", ink: "#16120E" } },
-    "toolforge": { spine: { cloth: "#C58A1E", ink: "#16120E" } },
+    "spherex-blink": { painted: true, spine: { cloth: "#24307A", ink: "#E8B04A", thick: 86 } },
+    "minilocker": { painted: true, spine: { cloth: "#DABD9B", ink: "#16120E", thick: 92 } },
+    "toolforge": { spine: { cloth: "#C58A1E", ink: "#16120E", thick: 70 } },
     "next-inc-immersive": {
       painted: true,
-      spine: { cloth: "#7D0A1D", ink: "#F5F0E6" },
+      spine: { cloth: "#7D0A1D", ink: "#F5F0E6", thick: 80 },
       figures: [
         shot("next-inc-immersive", "01-hero.webp", "The hero scene: four project cubes"),
         shot("next-inc-immersive", "02-globe.webp", "The globe scene of the build"),

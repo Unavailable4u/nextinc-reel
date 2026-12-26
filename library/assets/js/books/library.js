@@ -7,7 +7,7 @@
   var projects = NEXT.projects || [], current = 0;
 
   var reader = NEXT.bookReader(root.querySelector("[data-reader]"), {
-    vh: 0.48,
+    vh: 0.46,
     onEnd: function () { choose((current + 1) % projects.length); reader.play(); }
   });
 
@@ -19,6 +19,9 @@
     b.className = "bk-spine";
     b.style.setProperty("--cloth", c.cloth || "#16120E");
     b.style.setProperty("--foil", c.ink || "#F5F0E6");
+    /* a thicker book has a wider spine, and no two stand exactly as tall */
+    b.style.width = Math.round((c.thick || 72) * 0.64) + "px";
+    b.style.height = [210, 198, 204, 192][i % 4] + "px";
     var s = document.createElement("span");
     s.textContent = p.title;
     b.appendChild(s);

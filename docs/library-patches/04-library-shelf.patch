@@ -1,0 +1,111 @@
+diff --git a/library/assets/css/books.css b/library/assets/css/books.css
+index f649489..e403825 100644
+--- a/library/assets/css/books.css
++++ b/library/assets/css/books.css
+@@ -70,3 +70,28 @@
+ .bk-zoom img{display:block;max-width:100%;max-height:80vh}
+ .bk-zoom button{font:16px var(--bk-serif);margin-bottom:8px;cursor:pointer}
+ @media (prefers-reduced-motion:reduce){.bk-spread{transition:none}}
++
++/* ---- the site's fonts, for the pages that do not load site.css ---- */
++@font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-500-roman.woff2) format("woff2");font-weight:400 600;font-display:swap}
++@font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-500-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
++@font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-700-roman.woff2) format("woff2");font-weight:700 900;font-display:swap}
++@font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-700-italic.woff2) format("woff2");font-weight:700 900;font-style:italic;font-display:swap}
++
++/* ---- library: a dim reading room, the shelf below ---- */
++.bk-page-library{margin:0;min-height:100vh;background:radial-gradient(ellipse 900px 640px at 50% 35%,#3A2C20,#0F0D0C 75%)}
++.bk-library .bk-reader{color:#F1EADB}
++.bk.bk-library{min-height:100vh;box-sizing:border-box;padding:28px 16px 40px;color:#F1EADB;max-width:1100px;margin:0 auto}
++.bk-library header{text-align:center;margin-bottom:18px}
++.bk-library h1{margin:0;font-size:clamp(28px,5vw,44px)}
++.bk-library header p{margin:6px 0 0;font-style:italic;color:#B9AF9D}
++/* auto margins centre the row and still let it scroll on a phone */
++.bk-shelf{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:28px 12px 0;margin-top:20px;border-bottom:12px solid #3A2A1E}
++.bk .bk-spine{flex:0 0 auto;width:58px;height:200px;padding:8px 0;cursor:pointer;background:var(--cloth);color:var(--foil);
++  border:0;border-radius:4px 4px 0 0;box-shadow:inset 8px 0 12px -8px rgba(255,255,255,.35),inset -10px 0 14px -8px rgba(0,0,0,.6);
++  font:700 13px var(--bk-serif);transition:transform .25s}
++.bk-spine:first-child{margin-left:auto}
++.bk-spine:last-child{margin-right:auto}
++.bk-spine span{display:inline-block;writing-mode:vertical-rl;max-height:184px;overflow:hidden;white-space:nowrap}
++.bk-spine:hover{transform:translateY(-8px)}
++.bk-spine[aria-pressed="true"]{transform:translateY(-22px)}
++@media (prefers-reduced-motion:reduce){.bk .bk-spine{transition:none}}
+diff --git a/library/assets/js/books/library.js b/library/assets/js/books/library.js
+new file mode 100644
+index 0000000..6abe1d0
+--- /dev/null
++++ b/library/assets/js/books/library.js
+@@ -0,0 +1,40 @@
++/* The showcase: a shelf of books and one reader. It opens the books one after another until the visitor takes over. */
++(function () {
++  "use strict";
++  var NEXT = window.NEXT;
++  var root = document.getElementById("library");
++  if (!root) return;
++  var projects = NEXT.projects || [], current = 0;
++
++  var reader = NEXT.bookReader(root.querySelector("[data-reader]"), {
++    vh: 0.48,
++    onEnd: function () { choose((current + 1) % projects.length); reader.play(); }
++  });
++
++  var shelf = root.querySelector("[data-shelf]");
++  projects.forEach(function (p, i) {
++    var c = ((NEXT.books || {})[p.slug] || {}).spine || {};
++    var b = document.createElement("button");
++    b.type = "button";
++    b.className = "bk-spine";
++    b.style.setProperty("--cloth", c.cloth || "#16120E");
++    b.style.setProperty("--foil", c.ink || "#F5F0E6");
++    var s = document.createElement("span");
++    s.textContent = p.title;
++    b.appendChild(s);
++    b.addEventListener("click", function () { reader.stop(); choose(i); });
++    shelf.appendChild(b);
++  });
++
++  function choose(i) {
++    current = i;
++    reader.open(projects[i].slug);
++    Array.prototype.forEach.call(shelf.children, function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
++    try { history.replaceState(null, "", "#" + projects[i].slug); } catch (e) {}
++  }
++
++  var wanted = projects.map(function (p) { return p.slug; }).indexOf(location.hash.slice(1));
++  choose(wanted > -1 ? wanted : 0);
++  /* a link to one book waits for the visitor; so does anyone who asked for less motion */
++  if (wanted < 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) reader.play();
++})();
+diff --git a/library/index.html b/library/index.html
+new file mode 100644
+index 0000000..8301509
+--- /dev/null
++++ b/library/index.html
+@@ -0,0 +1,26 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>Project library — Next Inc.</title>
++<meta name="description" content="Each Next Inc. project as a book: read its pages, watch its film, or download it as a PDF.">
++<link rel="stylesheet" href="assets/css/books.css">
++</head>
++<body class="bk-page-library">
++<main id="library" class="bk bk-library">
++  <header><h1>Project library</h1><p>Take a book off the shelf, or let them open one by one.</p></header>
++  <div data-reader></div>
++  <div class="bk-shelf" data-shelf role="group" aria-label="Choose a book"></div>
++  <noscript><p>The library needs JavaScript.</p></noscript>
++</main>
++<script src="assets/data/site.js"></script>
++<script src="assets/data/projects.js"></script>
++<script src="assets/data/films.js"></script>
++<script src="assets/data/team.js"></script>
++<script src="assets/data/books.js"></script>
++<script src="assets/js/books/pages.js"></script>
++<script src="assets/js/books/reader.js"></script>
++<script src="assets/js/books/library.js"></script>
++</body>
++</html>

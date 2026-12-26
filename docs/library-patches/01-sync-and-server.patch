@@ -1,0 +1,115 @@
+diff --git a/package.json b/package.json
+index 27b6aa3..920947c 100644
+--- a/package.json
++++ b/package.json
+@@ -25,7 +25,9 @@
+     "screens": "node scripts/crop-screens.mjs",
+     "qr:check": "node scripts/check-qr.mjs",
+     "audit": "node scripts/stub.mjs audit 23",
+-    "render": "node scripts/stub.mjs render 24"
++    "render": "node scripts/stub.mjs render 24",
++    "lib:sync": "node scripts/library/sync.mjs",
++    "lib:serve": "node scripts/library/serve.mjs"
+   },
+   "dependencies": {
+     "@react-three/drei": "9.122.0",
+diff --git a/scripts/library/serve.mjs b/scripts/library/serve.mjs
+new file mode 100644
+index 0000000..bf3cfda
+--- /dev/null
++++ b/scripts/library/serve.mjs
+@@ -0,0 +1,40 @@
++// A small static server for library/. `npm run lib:serve`, then open http://localhost:4600
++import http from "node:http";
++import fs from "node:fs";
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++
++export const LIB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "library");
++
++const TYPES = {
++  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
++  ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
++  ".woff2": "font/woff2", ".pdf": "application/pdf", ".mp4": "video/mp4", ".webm": "video/webm",
++};
++
++export function serve(port = 4600) {
++  const server = http.createServer((req, res) => {
++    let rel;
++    try {
++      rel = decodeURIComponent(new URL(req.url, "http://x").pathname);
++    } catch {
++      return res.writeHead(400).end("Bad request");
++    }
++    if (rel.endsWith("/")) rel += "index.html";
++    const file = path.join(LIB, rel);
++    if (!file.startsWith(LIB + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
++      return res.writeHead(404).end("Not found");
++    }
++    res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
++    fs.createReadStream(file).pipe(res);
++  });
++  return new Promise((resolve, reject) => {
++    server.once("error", reject);
++    server.listen(port, "127.0.0.1", () => resolve({ server, url: `http://localhost:${server.address().port}` }));
++  });
++}
++
++if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
++  const { url } = await serve(Number(process.env.PORT) || 4600);
++  console.log(`Library: ${url}   (Ctrl+C to stop)`);
++}
+diff --git a/scripts/library/sync.mjs b/scripts/library/sync.mjs
+new file mode 100644
+index 0000000..ad32a87
+--- /dev/null
++++ b/scripts/library/sync.mjs
+@@ -0,0 +1,48 @@
++// Copies what the library needs into library/, at the same paths the website uses.
++//   npm run lib:sync          website repo: SITE_REPO, default ../nextinc
++// The copied data files, fonts and images are never edited here: change them in the website repo and run this again.
++import fs from "node:fs";
++import path from "node:path";
++import vm from "node:vm";
++import { ROOT, fail } from "../lib/env.mjs";
++
++const site = path.resolve(ROOT, process.env.SITE_REPO || "../nextinc");
++const lib = path.join(ROOT, "library");
++if (!fs.existsSync(path.join(site, "assets/data"))) fail(`Website repo not found at ${site}.`, "Clone it next to this repo, or set SITE_REPO=<path>.");
++
++let count = 0;
++const copy = (from, to) => {
++  if (!fs.existsSync(from)) return console.warn(`  missing, skipped: ${from}`);
++  fs.mkdirSync(path.dirname(to), { recursive: true });
++  fs.copyFileSync(from, to);
++  count++;
++};
++
++const sandbox = {};
++sandbox.window = sandbox;
++vm.createContext(sandbox);
++for (const name of ["site", "projects", "films", "team"]) {
++  const rel = `assets/data/${name}.js`;
++  copy(path.join(site, rel), path.join(lib, rel));
++  vm.runInContext(fs.readFileSync(path.join(site, rel), "utf8"), sandbox, { filename: rel });
++}
++
++// every "assets/..." path the data mentions
++const media = new Set();
++(function walk(v) {
++  if (typeof v === "string") { if (v.startsWith("assets/")) media.add(v); }
++  else if (v && typeof v === "object") Object.values(v).forEach(walk);
++})(sandbox.NEXT);
++for (const rel of media) copy(path.join(site, rel), path.join(lib, rel));
++
++for (const f of fs.readdirSync(path.join(site, "assets/fonts"))) copy(path.join(site, "assets/fonts", f), path.join(lib, "assets/fonts", f));
++
++// screenshots that live in this repo (public/screens), used by books.js
++const SHOTS = {
++  "mini-me": ["01-chat.png", "02-notebooks.png", "03-research.png", "04-plan-architecture.png", "05-plan-blueprint.png", "06-build.png"],
++  "next-inc-immersive": ["01-hero.webp", "02-globe.webp", "03-intro.webp"],
++};
++for (const [slug, files] of Object.entries(SHOTS))
++  for (const f of files) copy(path.join(ROOT, "public/screens", slug, f), path.join(lib, "assets/books/shots", slug, f));
++
++console.log(`lib:sync  ${count} files copied from ${site}`);

@@ -1,0 +1,206 @@
+diff --git a/library/assets/css/books.css b/library/assets/css/books.css
+new file mode 100644
+index 0000000..83f88bb
+--- /dev/null
++++ b/library/assets/css/books.css
+@@ -0,0 +1,39 @@
++/* Book component. Everything is scoped under .bk so it can sit inside any page of the website. */
++.bk{
++  --bk-paper:#F7F3EA; --bk-ink:#16120E; --bk-soft:#3B342B; --bk-rule:#CDC1AA; --bk-red:#C0102C;
++  --bk-serif:"CMU Serif","Latin Modern Roman",Georgia,serif;
++  font-family:var(--bk-serif); color:var(--bk-ink);
++}
++/* one page: a fixed 440 x 660 sheet, scaled as a whole, so screen and PDF break identically */
++.bk-page{position:relative;width:440px;height:660px;overflow:hidden;background:var(--bk-paper);color:var(--bk-soft);
++  font:17px/1.5 var(--bk-serif);text-align:left}
++.bk-body{position:absolute;inset:44px 40px 52px;overflow:hidden;overflow-wrap:break-word}
++.bk-page h2{margin:0;font-size:2.3em;line-height:1.1;color:var(--bk-ink)}
++.bk-page h3{margin:0 0 .6em;font-size:1.3em;line-height:1.2;color:var(--bk-ink)}
++.bk-page h3 ~ h3{margin-top:1.2em}
++.bk-page h4{margin:1em 0 .3em;font-size:1em;color:var(--bk-ink)}
++.bk-page p{margin:0 0 .8em}
++.bk-page ul{margin:0 0 .8em;padding-left:1.2em}
++.bk-page a{color:var(--bk-red)}
++.bk-small{font-size:.85em;font-style:italic}
++.bk-folio{position:absolute;left:40px;right:40px;bottom:20px;display:flex;justify-content:space-between;font-size:.75em;font-style:italic}
++.bk-title{text-align:center;padding-top:80px}
++.bk-title h2{margin-bottom:24px}
++.bk-title p{margin-bottom:56px}
++.bk-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 1em;padding:12px 0;border-block:1px solid var(--bk-rule)}
++.bk-facts dt{font-style:italic}
++.bk-facts dd{margin:0}
++.bk-page ul.bk-links{list-style:none;padding:0}
++.bk-fig{position:absolute;inset:44px 32px 52px;margin:0;display:flex;flex-direction:column;justify-content:center;gap:16px}
++.bk-fig button{all:unset;cursor:zoom-in;display:block;min-height:0}
++.bk-fig button:focus-visible{outline:3px solid var(--bk-red)}
++.bk-fig img{display:block;width:100%;max-height:430px;object-fit:contain}
++.bk-fig figcaption{font-size:.9em;line-height:1.45}
++.bk-video{position:relative;aspect-ratio:16/9;background:#000;margin:16px 0}
++.bk-video img,.bk-video iframe,.bk-video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
++.bk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;
++  font:700 16px var(--bk-serif);color:#fff;background:var(--bk-red);border:0;border-radius:2px;padding:12px 20px}
++.bk-cover{position:absolute;inset:0;background:var(--cloth);color:var(--foil)}
++.bk-cover__text{position:absolute;inset:40px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--foil);padding:24px}
++.bk-cover .bk-cover__text h2{color:var(--foil)}
++.bk-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+diff --git a/library/assets/data/books.js b/library/assets/data/books.js
+new file mode 100644
+index 0000000..ef041b2
+--- /dev/null
++++ b/library/assets/data/books.js
+@@ -0,0 +1,41 @@
++/* BOOK EXTRAS. Everything else in a book comes from projects.js, films.js and team.js.
++   Per project slug, all optional:
++     spine      { cloth, ink }      colours of the spine on the shelf and of the drawn cover
++     painted    true                this book has covers made by `npm run lib:covers`
++     skipCover  true                do not print the project's cover.webp as a figure
++     figures    [{ src, alt, caption }]   added after the project's own gallery
++     posters    { filmId: src }     use this picture instead of the film's poster
++     progress   { asOf: "Dec 2026", done: [], now: [], next: [] }   the "Where it stands" page.
++                Write only what is true today. Without it the page shows the status and outcome.   */
++window.NEXT = window.NEXT || {};
++(function () {
++  var shot = function (slug, file, caption) { return { src: "assets/books/shots/" + slug + "/" + file, alt: caption, caption: caption }; };
++  NEXT.books = {
++    "mini-me": {
++      painted: true,
++      spine: { cloth: "#0D0D0D", ink: "#E9E2D4" },
++      skipCover: true,
++      posters: { "mini-me-chat-film": "assets/books/shots/mini-me/01-chat.png" },
++      figures: [
++        shot("mini-me", "01-chat.png", "A task in Chat, with agents at work"),
++        shot("mini-me", "02-notebooks.png", "Notebooks: a mind map of one topic"),
++        shot("mini-me", "03-research.png", "Research: sources found for a question"),
++        shot("mini-me", "04-plan-architecture.png", "Plan: an architecture diagram of a project"),
++        shot("mini-me", "05-plan-blueprint.png", "Plan: a rough 3D layout of the parts"),
++        shot("mini-me", "06-build.png", "Build: a code editor beside the chat")
++      ]
++    },
++    "spherex-blink": { painted: true, spine: { cloth: "#24307A", ink: "#E8B04A" } },
++    "minilocker": { painted: true, spine: { cloth: "#DABD9B", ink: "#16120E" } },
++    "toolforge": { spine: { cloth: "#C58A1E", ink: "#16120E" } },
++    "next-inc-immersive": {
++      painted: true,
++      spine: { cloth: "#7D0A1D", ink: "#F5F0E6" },
++      figures: [
++        shot("next-inc-immersive", "01-hero.webp", "The hero scene: four project cubes"),
++        shot("next-inc-immersive", "02-globe.webp", "The globe scene of the build"),
++        shot("next-inc-immersive", "03-intro.webp", "The opening headline and intro text")
++      ]
++    }
++  };
++})();
+diff --git a/library/assets/js/books/pages.js b/library/assets/js/books/pages.js
+new file mode 100644
+index 0000000..53531e6
+--- /dev/null
++++ b/library/assets/js/books/pages.js
+@@ -0,0 +1,108 @@
++/* Turns one project into the pages of its book. Needs projects.js; uses films.js, team.js and books.js when present. */
++(function () {
++  "use strict";
++  var NEXT = (window.NEXT = window.NEXT || {});
++  var STATUS = { live: "Live", beta: "Beta", "coming-soon": "Coming soon, in development", prototype: "Prototype", completed: "Completed" };
++  var CAT = { web: "Web", app: "Mobile", ai: "AI & LLM", saas: "SaaS", research: "Research" };
++
++  function e(s) {
++    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
++  }
++  function web(u) { return /^https?:\/\//i.test(u || ""); }
++  function list(items) { return "<ul>" + items.map(function (t) { return "<li>" + e(t) + "</li>"; }).join("") + "</ul>"; }
++  function paras(body) { return [].concat(body || []).map(function (t) { return "<p>" + e(t) + "</p>"; }).join(""); }
++
++  /* A cover: cloth drawn in CSS, with the painted cover on top when that file exists. */
++  function cover(p, x, side) {
++    var c = x.spine || { cloth: "#16120E", ink: "#F5F0E6" };
++    var text = side === "front"
++      ? "<h2>" + e(p.title) + "</h2><p>" + e(p.year) + "</p>"
++      : "<p>" + e(p.summary) + "</p>";
++    return '<div class="bk-cover" style="--cloth:' + e(c.cloth) + ";--foil:" + e(c.ink) + '">' +
++      '<div class="bk-cover__text">' + text + "</div>" +
++      (x.painted ? '<img src="assets/books/covers/' + e(p.slug) + "-" + side + '.webp" alt="" onerror="this.remove()">' : "") + "</div>";
++  }
++
++  /* Draws page i of a book into box. A long text gets slightly smaller type rather than being cut off. */
++  NEXT.renderPage = function (box, book, i) {
++    var pg = book.pages[i];
++    var folio = pg.kind === "cover" || pg.kind === "blank" ? "" :
++      '<div class="bk-folio"><span>' + e(book.project.title) + "</span><span>" + i + "</span></div>";
++    box.innerHTML = '<div class="bk-page bk-page--' + pg.kind + '">' + pg.html + folio + "</div>";
++    var body = box.querySelector(".bk-body"), size = 17;
++    while (body && body.scrollHeight > body.clientHeight && size > 13) body.parentNode.style.fontSize = --size + "px";
++  };
++
++  NEXT.bookPages = function (slug) {
++    var p = (NEXT.projects || []).filter(function (q) { return q.slug === slug; })[0];
++    if (!p) return null;
++    var x = (NEXT.books || {})[slug] || {};
++    var pages = [];
++
++    function add(kind, html, dwell) { pages.push({ kind: kind, html: html, dwell: dwell }); }
++    function text(html, dwell) {
++      add("text", '<div class="bk-body">' + html + "</div>", dwell || 6500);
++    }
++
++    add("cover", cover(p, x, "front"), 2600);
++
++    var authors = (NEXT.team || []).map(function (t) { return t.name; });
++    text('<div class="bk-title"><h2>' + e(p.title) + "</h2><p><i>" + e(p.summary) + "</i></p>" +
++      "<p>" + authors.map(e).join("<br>") + "</p><p>" + e((NEXT.site || {}).name) + ", " + e(p.year) + "</p></div>", 3500);
++
++    text("<h3>About the project</h3>" + paras(p.abstract || p.summary) +
++      (p.tags ? '<p class="bk-small">' + p.tags.map(e).join(", ") + "</p>" : ""), 8000);
++
++    var L = p.links || {};
++    var links = [["Visit", L.live], ["Source code", L.repo], ["Documentation", L.docs]]
++      .concat((L.more || []).map(function (m) { return [m.label, m.url]; }))
++      .filter(function (l) { return web(l[1]); })
++      .map(function (l) { return '<li><a href="' + e(l[1]) + '" target="_blank" rel="noopener">' + e(l[0]) + "</a></li>"; }).join("");
++    text("<h3>Where it stands</h3>" +
++      '<dl class="bk-facts"><dt>Status</dt><dd>' + e(STATUS[p.status] || p.status) + "</dd>" +
++      "<dt>Year</dt><dd>" + e(p.year) + "</dd><dt>Category</dt><dd>" + e(CAT[p.category] || p.category) + "</dd>" +
++      (p.role ? "<dt>Role</dt><dd>" + e(p.role) + "</dd>" : "") + "</dl>" +
++      paras(p.outcome) + (links ? '<ul class="bk-links">' + links + "</ul>" : ""), 8000);
++
++    var g = x.progress;
++    if (g) {
++      var block = function (h, items) { return items && items.length ? "<h4>" + h + "</h4>" + list(items) : ""; };
++      text("<h3>Progress" + (g.asOf ? ", " + e(g.asOf) : "") + "</h3>" +
++        block("Done", g.done) + block("In progress", g.now) + block("Next", g.next), 8000);
++    }
++
++    if (p.brief || p.approach) {
++      text((p.brief ? "<h3>The brief</h3>" + paras(p.brief) : "") +
++        (p.approach ? "<h3>Our approach</h3>" + paras(p.approach) : ""), 9000);
++    }
++    (p.sections || []).forEach(function (s) {
++      text("<h3>" + e(s.title) + "</h3>" + paras(s.body) + (s.list ? list(s.list) : ""));
++    });
++
++    var figs = [];
++    if (p.cover && !x.skipCover) figs.push({ src: p.cover, alt: p.title, caption: p.title });
++    figs = figs.concat((p.gallery || []).filter(function (f) { return f.src; }), x.figures || []);
++    figs.forEach(function (f, i) {
++      add("figure", '<figure class="bk-fig"><button type="button" data-zoom aria-label="Enlarge figure ' + (i + 1) + '">' +
++        '<img src="' + e(f.src) + '" alt="' + e(f.alt) + '"></button>' +
++        "<figcaption><b>Fig. " + (i + 1) + ".</b> " + e(f.caption) + "</figcaption></figure>", 5000);
++    });
++
++    (NEXT.films || []).filter(function (f) { return f.project === slug || f.id === p.video; }).forEach(function (f) {
++      var poster = (x.posters || {})[f.id] || f.poster;
++      var yt = f.provider === "youtube" && f.src;
++      var playable = yt || (f.provider === "mp4" && f.src);
++      add("film", '<div class="bk-body"><h3>' + e(f.title) + "</h3><p><i>" + e(f.sub) + "</i></p>" +
++        '<div class="bk-video">' + (poster ? '<img src="' + e(poster) + '" alt="">' : "") +
++        (playable ? '<button type="button" class="bk-play" data-provider="' + e(f.provider) + '" data-src="' + e(f.src) +
++          '" data-title="' + e(f.title) + '">Play film' + (f.duration ? " (" + e(f.duration) + ")" : "") + "</button>" : "") + "</div>" +
++        (yt ? '<p><a href="https://youtu.be/' + encodeURIComponent(f.src) + '" target="_blank" rel="noopener">Watch on YouTube</a></p>'
++            : playable ? "" : "<p>Film coming soon.</p>") + "</div>", 7000);
++    });
++
++    /* cover + an even number of inside pages + back cover, so spreads always pair up */
++    if ((pages.length - 1) % 2) add("blank", "", 1500);
++    add("cover", cover(p, x, "back"), 3000);
++    return { project: p, pages: pages };
++  };
++})();

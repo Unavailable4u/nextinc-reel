@@ -1,0 +1,75 @@
+diff --git a/library/assets/css/books.css b/library/assets/css/books.css
+index e403825..8f3e99d 100644
+--- a/library/assets/css/books.css
++++ b/library/assets/css/books.css
+@@ -95,3 +95,15 @@
+ .bk-spine:hover{transform:translateY(-8px)}
+ .bk-spine[aria-pressed="true"]{transform:translateY(-22px)}
+ @media (prefers-reduced-motion:reduce){.bk .bk-spine{transition:none}}
++
++/* ---- the book beside a project's figures ---- */
++.bk-beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:40px;align-items:start}
++.bk-beside figure{margin:0 0 28px}
++.bk-beside figure img{display:block;width:100%;height:auto}
++.bk-beside aside{position:sticky;top:16px;min-width:0}
++.bk-beside.is-alone{grid-template-columns:minmax(0,960px);justify-content:center}
++.bk-beside.is-alone #figures{display:none}
++@media (max-width:900px){
++  .bk-beside,.bk-beside.is-alone{grid-template-columns:minmax(0,1fr)}
++  .bk-beside aside{position:static;order:-1}
++}
+diff --git a/library/project.html b/library/project.html
+new file mode 100644
+index 0000000..09a0cfa
+--- /dev/null
++++ b/library/project.html
+@@ -0,0 +1,49 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>Project preview — Next Inc.</title>
++<link rel="stylesheet" href="assets/css/books.css">
++<style>
++  body{margin:0;background:#F5F0E6;color:#3B342B;font:17px/1.55 "CMU Serif",Georgia,serif}
++  main{max-width:1180px;margin:0 auto;padding:28px 16px}
++  a{color:#C0102C}
++</style>
++</head>
++<body>
++<main>
++  <p><a href="index.html">Project library</a></p>
++  <h1 id="name"></h1>
++  <div class="bk-beside">
++    <section id="figures"></section>
++    <aside><h2>The book</h2><div id="book"></div></aside>
++  </div>
++</main>
++<script src="assets/data/site.js"></script>
++<script src="assets/data/projects.js"></script>
++<script src="assets/data/films.js"></script>
++<script src="assets/data/team.js"></script>
++<script src="assets/data/books.js"></script>
++<script src="assets/js/books/pages.js"></script>
++<script src="assets/js/books/reader.js"></script>
++<script>
++(function () {
++  /* a stand-in for the website's case-study page: its figures, with the book beside them */
++  var slug = new URLSearchParams(location.search).get("p");
++  var p = NEXT.projects.filter(function (q) { return q.slug === slug; })[0] || NEXT.projects[0];
++  document.getElementById("name").textContent = p.title;
++  var box = document.getElementById("figures");
++  if (!p.gallery || !p.gallery.length) box.parentNode.classList.add("is-alone");
++  (p.gallery || []).forEach(function (g, i) {
++    var f = document.createElement("figure"), img = new Image(), cap = document.createElement("figcaption");
++    img.src = g.src; img.alt = g.alt || ""; img.loading = "lazy";
++    cap.textContent = "Fig. " + (i + 1) + ". " + (g.caption || "");
++    f.append(img, cap);
++    box.appendChild(f);
++  });
++  NEXT.bookReader(document.getElementById("book"), { slug: p.slug, vh: 0.7 });
++})();
++</script>
++</body>
++</html>

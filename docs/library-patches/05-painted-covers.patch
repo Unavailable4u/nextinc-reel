@@ -1,0 +1,99 @@
+diff --git a/package.json b/package.json
+index 920947c..5b3b553 100644
+--- a/package.json
++++ b/package.json
+@@ -27,6 +27,7 @@
+     "audit": "node scripts/stub.mjs audit 23",
+     "render": "node scripts/stub.mjs render 24",
+     "lib:sync": "node scripts/library/sync.mjs",
++    "lib:covers": "node scripts/library/covers.mjs",
+     "lib:serve": "node scripts/library/serve.mjs"
+   },
+   "dependencies": {
+diff --git a/scripts/library/covers.mjs b/scripts/library/covers.mjs
+new file mode 100644
+index 0000000..28c04d2
+--- /dev/null
++++ b/scripts/library/covers.mjs
+@@ -0,0 +1,21 @@
++// Renders the painted covers into library/assets/books/covers/. `npm run lib:covers`
++// Run again whenever a cover, or a project's title or summary, changes.
++import path from "node:path";
++import { ROOT, browserOptions, ensureDir, makeBundle } from "../lib/env.mjs";
++
++const { selectComposition, renderStill } = await import("@remotion/renderer");
++// only these four have a painter; other books use the cover drawn in CSS
++const IDS = ["mini-me", "spherex-blink", "minilocker", "next-inc-immersive"];
++const out = ensureDir(path.join(ROOT, "library/assets/books/covers"));
++const serveUrl = await makeBundle();
++const opts = browserOptions();
++
++for (const id of IDS) {
++  for (const side of ["front", "back"]) {
++    const inputProps = { id, side };
++    const composition = await selectComposition({ serveUrl, id: "LibCover", inputProps, ...opts });
++    const output = path.join(out, `${id}-${side}.webp`);
++    await renderStill({ serveUrl, composition, inputProps, output, imageFormat: "webp", timeoutInMilliseconds: 240000, ...opts });
++    console.log(`  ${id}-${side}.webp`);
++  }
++}
+diff --git a/src/Root.tsx b/src/Root.tsx
+index a7291aa..a4e105a 100644
+--- a/src/Root.tsx
++++ b/src/Root.tsx
+@@ -15,6 +15,7 @@ import { DevPile, defaultDevPileProps, devPileSchema } from "./dev/DevPile";
+ import { DevRiser, defaultDevRiserProps, devRiserSchema } from "./dev/DevRiser";
+ import { DevShotStrip, defaultDevShotStripProps, devShotStripSchema } from "./dev/DevShotStrip";
+ import { DevBench } from "./dev/DevBench";
++import { LibCover, defaultLibCoverProps, libCoverSchema } from "./dev/LibCover";
+ import { BENCH_FRAMES } from "./dev/benchScenes";
+ import { FPS, HEIGHT, TOTAL, WIDTH } from "./config/timeline";
+ 
+@@ -38,6 +39,7 @@ export const RemotionRoot: React.FC = () => (
+     <Still id="DevPile" component={DevPile} width={WIDTH} height={HEIGHT} schema={devPileSchema} defaultProps={defaultDevPileProps} />
+     <Still id="DevRiser" component={DevRiser} width={WIDTH} height={HEIGHT} schema={devRiserSchema} defaultProps={defaultDevRiserProps} />
+     <Composition id="DevBench" component={DevBench} durationInFrames={BENCH_FRAMES.length} fps={FPS} width={WIDTH} height={HEIGHT} />
++    <Still id="LibCover" component={LibCover} width={880} height={1320} schema={libCoverSchema} defaultProps={defaultLibCoverProps} />
+     <Still id="DevShotStrip" component={DevShotStrip} width={WIDTH} height={HEIGHT} schema={devShotStripSchema} defaultProps={defaultDevShotStripProps} />
+   </>
+ );
+diff --git a/src/dev/LibCover.tsx b/src/dev/LibCover.tsx
+new file mode 100644
+index 0000000..8653902
+--- /dev/null
++++ b/src/dev/LibCover.tsx
+@@ -0,0 +1,34 @@
++// One painted cover (front or back) as a flat picture, for the web library. `npm run lib:covers` renders them all.
++import React, { useEffect, useRef, useState } from "react";
++import { cancelRender, continueRender, delayRender } from "remotion";
++import { z } from "zod";
++import { BOOKS, BOOK_IDS } from "../config/books";
++import { loadFonts } from "../lib/fonts";
++import { loadArtwork } from "../paint/covers";
++
++export const libCoverSchema = z.object({ id: z.enum(BOOK_IDS), side: z.enum(["front", "back"]) });
++export type LibCoverProps = z.infer<typeof libCoverSchema>;
++export const defaultLibCoverProps: LibCoverProps = { id: "mini-me", side: "front" };
++
++export const LibCover: React.FC<LibCoverProps> = ({ id, side }) => {
++  const ref = useRef<HTMLCanvasElement>(null);
++  const [handle] = useState(() => delayRender(`Library cover ${id} ${side}`));
++
++  useEffect(() => {
++    void loadFonts();
++    loadArtwork(id).then((art) => {
++      const canvas = ref.current;
++      const ctx = canvas?.getContext("2d");
++      if (!canvas || !ctx) return cancelRender(new Error("no 2D context"));
++      // cloth colour, then what is printed on it, then the foil
++      ctx.fillStyle = BOOKS[id].colors.cloth;
++      ctx.fillRect(0, 0, canvas.width, canvas.height);
++      const layers = art.layers[side];
++      ctx.drawImage(layers.color, 0, 0, canvas.width, canvas.height);
++      ctx.drawImage(layers.foil, 0, 0, canvas.width, canvas.height);
++      continueRender(handle);
++    }, cancelRender);
++  }, [id, side, handle]);
++
++  return <canvas ref={ref} width={880} height={1320} />;
++};

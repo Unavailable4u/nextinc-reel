@@ -25,7 +25,11 @@
     "screens": "node scripts/crop-screens.mjs",
     "qr:check": "node scripts/check-qr.mjs",
     "audit": "node scripts/stub.mjs audit 23",
-    "render": "node scripts/stub.mjs render 24"
+    "render": "node scripts/stub.mjs render 24",
+    "lib:sync": "node scripts/library/sync.mjs",
+    "lib:covers": "node scripts/library/covers.mjs",
+    "lib:pdf": "node scripts/library/pdf.mjs",
+    "lib:serve": "node scripts/library/serve.mjs"
   },
   "dependencies": {
     "@react-three/drei": "9.122.0",
@@ -52,6 +56,7 @@
     "@types/three": "0.170.0",
     "esbuild": "0.25.12",
     "jsqr": "1.4.0",
+    "playwright": "^1.63.0",
     "typescript": "5.9.3"
   }
 }

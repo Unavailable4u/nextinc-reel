@@ -29,6 +29,13 @@
         var change = (c.films || {})[f.id];
         if (change) Object.keys(change).forEach(function (k) { f[k] = change[k]; });
       });
+      /* a film that films.js does not have is added from the book's own entry */
+      Object.keys(c.films || {}).forEach(function (id) {
+        var films = NEXT.films || (NEXT.films = []);
+        if (c.films[id].src && !films.some(function (f) { return f.id === id; })) {
+          films.push(Object.assign({ id: id, project: slug }, c.films[id]));
+        }
+      });
     });
   })();
 
@@ -79,6 +86,12 @@
       (x.painted ? '<img class="bk-cover__art" src="assets/books/covers/' + e(p.slug) + "-" + side + '.webp" alt="" onerror="this.remove()">' : "") +
       coverFrame(side) + "</div>";
   }
+
+  /* A book's front cover on its own, for showing it closed without setting its pages. */
+  NEXT.bookCover = function (slug) {
+    var p = (NEXT.projects || []).filter(function (q) { return q.slug === slug; })[0];
+    return p ? '<div class="bk-page bk-page--cover">' + cover(p, (NEXT.books || {})[slug] || {}, "front") + "</div>" : "";
+  };
 
   /* Draws page i of a book into box. A long text gets slightly smaller type rather than being cut off. */
   NEXT.renderPage = function (box, book, i) {

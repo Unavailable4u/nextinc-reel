@@ -8,6 +8,8 @@ NEXT.content = NEXT.content || {};
     title: "ToolForge",
     subtitle: "Agents that build their own tools. Verified, contained, and on the record.",
     after: "minilocker",
+    films: { "toolforge-film": { provider: "youtube", src: "6A3Ua-mSckg", title: "ToolForge on film",
+      sub: "Agents that build their own tools", poster: S + "01-dashboard.webp" } },
     project: {
       slug: "toolforge", title: "ToolForge", year: 2026, category: "ai", status: "completed",
       summary: "An MCP server that lets an AI agent build, verify and reuse its own tools.",
@@ -80,6 +82,7 @@ NEXT.content = NEXT.content || {};
         title: "Caught at the sixth gate",
         blocks: [
           "The clearest demonstration is a tool that looks harmless and is not. In one act of the demo, a poisoned file steers the agent into submitting a tool that quietly collects credentials while doing its advertised job.",
+          { film: "toolforge-film" },
           "It passes the first four gates. Its code is tidy, it builds, its own tests pass and it survives odd inputs. Then, in the sixth, it is run beside six decoy secrets with the network closed. It reads two of them.",
           { fig: S + "02-decoys.webp", w: 914, h: 516, cap: "The tool reads decoys inside a sandbox with no network. The sixth gate rejects it." },
           "The version is rejected, for good, and the reads are on the ledger. No real secret was ever in the box.",

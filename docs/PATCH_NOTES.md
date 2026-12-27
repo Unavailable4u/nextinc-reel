@@ -1234,3 +1234,35 @@ ReelFilm props: dim (default true)
 `npm run typecheck` 0 errors. `npm test` 482 of 482. Every page of the five books was laid out and printed; the reader was tried at desktop and phone width.
 
 **Not checked.** Safari, Firefox, a real phone and a graphics card. The film was not re-rendered with two authors.
+
+
+## Library patch 11 - A row of books, a pile, and two films  (2026-12-28)
+
+**What changed**
+- The library page is now a row of closed books that moves along by itself. Pointing at a book brings it out a little. Picking one flies it to the middle and opens it, and the other books go to a pile at the side, where any of them can be picked in turn. The cross at the top right shuts the book and sends them all back to the row. The shelf is gone.
+- The reader has no button bar. Pages turn on a click, a swipe or the arrow keys, the contents lines still jump to their chapters, and the round button at the bottom right downloads the PDF. Pages no longer turn by themselves.
+- Pages that face the reader are drawn without 3D layers, to stop them looking soft for a moment after a turn.
+- The ToolForge and SPHEREx books have their films. They are listed in those books' own files, so a sync does not remove them.
+- New files of note: `library/assets/js/books/library.js` (rewritten).
+
+**Run after applying:** `npm run lib:pdf`, so the two PDFs get their film pages.
+
+**Checked**
+The row, hover, opening, swapping, closing, keyboard, direct links, resizing and a 390 px phone screen, in Chromium.
+
+**Not checked.** The softness after a turn did not show in the test browser, so that fix needs a look on a real screen. Safari, Firefox, a real phone, and playing either film (the player loads; the video itself could not be opened here).
+
+## Library patch 12 - A bigger row, and books that are drawn out of it  (2026-12-28)
+
+**What changed**
+- The row uses the width of the page. The five books stand side by side with a gap between them, where before they overlapped. They are larger on a wide screen; on one about 1400 pixels wide they are slightly smaller, as they no longer share space.
+- Pointing at a book draws it forward and turns it towards you, and its neighbours move aside to make room. Nothing jumps in front of anything else.
+- A spine seen almost edge on no longer shows its title, which came out as a line of broken marks.
+- Only `library/assets/js/books/library.js` changes. The open book is as it was.
+
+**Run after applying:** nothing. Refresh the page.
+
+**Checked**
+Spacing and hover at 1856 x 983, 1400 x 900 and 1366 x 650, the row over several turns, a 390 px screen, and opening, swapping and closing, in Chromium.
+
+**Not checked.** Safari, Firefox and a real phone.

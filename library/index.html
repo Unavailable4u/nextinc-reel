@@ -9,9 +9,12 @@
 </head>
 <body class="bk-page-library">
 <main id="library" class="bk bk-library">
-  <header><h1>Project library</h1><p>Take a book off the shelf, or let them open one by one.</p></header>
-  <div data-reader></div>
-  <div class="bk-shelf" data-shelf role="group" aria-label="Choose a book"></div>
+  <header><h1>Project library</h1><p>Pick a book to open it.</p></header>
+  <div class="lb-scene" data-scene role="group" aria-label="Books"></div>
+  <div class="lb-reader" data-reader></div>
+  <button type="button" class="lb-close" data-close aria-label="Close the book" title="Close the book">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
   <noscript><p>The library needs JavaScript.</p></noscript>
 </main>
 <script src="assets/data/site.js"></script>

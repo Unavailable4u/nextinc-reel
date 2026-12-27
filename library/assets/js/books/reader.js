@@ -1,5 +1,7 @@
-/* The book reader. NEXT.bookReader(element, { slug, onEnd }) puts an open book in the element.
-   Needs pages.js. Returns { open(slug), play(), stop(), next(), prev() }.
+/* The book reader. NEXT.bookReader(element, options) puts a book in the element. Pages turn on a click, a swipe or the
+   arrow keys. Needs pages.js. Returns { open(slug), next(), prev(), close(done), coverBox(), fit() }.
+   Options, all optional: slug; vh, the most of the screen height the book may take; flat, a closed book faces straight on
+   (the library flies its books in and out that way); room(), the width and height the book has to itself.
    The two visible pages are always flat; a page only bends while it is turning, so links and video keep working.
    The bend uses the numbers of the film's sheets (src/config/sheets.ts, src/book/sheetShape.ts): a leaf is cut into narrow
    strips, the gutter stays flat, the outer edge curls, leaves late, lands late and rebounds a little. Each strip is projected
@@ -69,24 +71,22 @@
 
   NEXT.bookReader = function (host, opts) {
     var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var book, views = [], v = 0, single = false, busy = false, playing = false, timer = 0, seen = true;
+    var book, views = [], v = 0, single = false, busy = false;
     var turning = null;
 
     host.classList.add("bk", "bk-reader");
     host.innerHTML =
       '<div class="bk-view" tabindex="0" role="group" aria-roledescription="book"><div class="bk-stage">' +
         '<div class="bk-spread"><i class="bk-ribbon"></i>' + slotHtml("bk-left") + slotHtml("bk-right") + '</div></div></div>' +
-      '<div class="bk-bar"><button type="button" data-act="prev">Previous page</button>' +
-        '<button type="button" data-act="contents">Contents</button>' +
-        '<span class="bk-count" aria-live="polite"></span>' +
-        '<button type="button" data-act="next">Next page</button>' +
-        '<button type="button" data-act="play">Play</button>' +
-        '<a class="bk-download" download>Download PDF</a></div>' +
+      '<p class="bk-count" aria-live="polite"></p>' +
+      '<a class="bk-download" download><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<path d="M12 3v12M6.5 10 12 15.5 17.5 10M4.5 20h15" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+        'stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
       '<dialog class="bk-zoom"><form method="dialog"><button>Close</button></form><img alt=""></dialog>';
 
     function $(s) { return host.querySelector(s); }
     var view = $(".bk-view"), stage = $(".bk-stage"), spread = $(".bk-spread");
-    var left = $(".bk-left"), right = $(".bk-right"), zoom = $(".bk-zoom"), playBtn = $('[data-act="play"]');
+    var left = $(".bk-left"), right = $(".bk-right"), zoom = $(".bk-zoom");
     var ribbon = $(".bk-ribbon");
 
     function makeViews() {
@@ -115,6 +115,8 @@
       if (i == null) { box.innerHTML = ""; return; }
       NEXT.renderPage(box, book, i);
       slot.style.setProperty("--stack", stackFor(slot, i) + "px");
+      /* a picture is there in the same frame as its page */
+      Array.prototype.forEach.call(box.querySelectorAll("img"), function (im) { im.decoding = "sync"; });
     }
 
     /* where the book stands: centred; a closed book is turned a little so its thickness shows */
@@ -129,15 +131,26 @@
         ribbonZ: closed ? -t / 2 : -12,
         shift: single ? 0 : b[0] == null ? -W / 2 : b[1] == null ? W / 2 : 0,
         cx: single ? W / 2 : b[0] == null ? W * 1.5 : b[1] == null ? W / 2 : W,
-        rx: closed ? -8 : 0,
-        ry: closed ? (single || only === 0 ? -30 : 30) : 0
+        rx: closed && !opts.flat ? -8 : 0,
+        ry: closed && !opts.flat ? (single || only === 0 ? -30 : 30) : 0
       };
     }
+
+    /* Pages that face the reader are drawn flat, with no 3D layers: the browser then paints the type at its true size at
+       once, where a 3D layer can show soft for a moment after a turn. */
+    function level(p) { return !p.rx && !p.ry; }
 
     /* puts the book in stance p, or part of the way (k, 0 to 1) from stance o to it */
     function place(p, o, k) {
       function mix(name) { return o ? o[name] + (p[name] - o[name]) * k : p[name]; }
-      var cx = mix("cx");
+      var cx = mix("cx"), flat = level(p) && (!o || level(o));
+      host.classList.toggle("is-flat", flat);
+      host.classList.toggle("is-shut", p.closed && (!o || o.closed));
+      if (flat) {
+        spread.style.transform = "translateX(" + mix("shift") + "px)";
+        ribbon.style.transform = "translateX(" + mix("ribbonX") + "px)";
+        return;
+      }
       spread.style.transform = "translateX(" + mix("shift") + "px) translate3d(" + cx + "px," + H / 2 + "px,0) rotateX(" + mix("rx") +
         "deg) rotateY(" + mix("ry") + "deg) translate3d(" + -cx + "px," + -H / 2 + "px,0)";
       ribbon.style.transform = "translate3d(" + mix("ribbonX") + "px,0," + mix("ribbonZ") + "px)";
@@ -147,9 +160,6 @@
 
     function status() {
       $(".bk-count").textContent = (v + 1) + " of " + views.length;
-      $('[data-act="prev"]').disabled = v === 0;
-      $('[data-act="next"]').disabled = v === views.length - 1;
-      $('[data-act="contents"]').hidden = !book.pages.some(function (p) { return p.kind === "contents"; });
     }
 
     function show(t) {
@@ -161,7 +171,7 @@
     /* to another place without a turn (a new book, back to the start): nothing slides about, the book fades in */
     function jump(t) {
       show(t);
-      if (!still.matches && stage.animate) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+      if (!opts.flat && !still.matches && stage.animate) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
     }
 
     /* a page drawn once, off screen but in the document so long text can be measured; the leaf takes copies of it */
@@ -322,24 +332,26 @@
 
     function endTurn() {
       var T = dropLeaf();
-      if (T) show(T.to);
+      if (!T) return;
+      show(T.to);
+      if (T.done) T.done();
     }
 
     /* to the spread that holds page i */
     function goPage(i) {
       var t = 0;
       views.forEach(function (w, k) { if (w.indexOf(i) > -1) t = k; });
-      setPlaying(false);
       if (turning) endTurn();
       go(t);
     }
 
-    function go(t) {
+    /* done: called when the book has arrived. shut: swing straight to the front cover from wherever the book is open */
+    function go(t, done, shut) {
       /* a page that has landed and is only settling does not hold up the next one */
       if (turning && turning.landed) endTurn();
       if (busy || t === v || t < 0 || t >= views.length) return;
-      if (Math.abs(t - v) !== 1) return jump(t);
-      if (still.matches) return show(t);
+      if (!shut && Math.abs(t - v) !== 1) return jump(t);
+      if (still.matches) { show(t); if (done) done(); return; }
       var a = views[v], b = views[t], fwd = t > v;
       /* what the leaf shows when it lies on the right, and when it lies on the left */
       var r, l;
@@ -350,7 +362,7 @@
       /* one page at a time, only the front cover swings: at the end the last page lifts off the closed book */
       var board = single ? r === 0 : r === 0 || l === 0 || r === last || l === last;
       var T = {
-        to: t, board: board, flip: !fwd, landed: false, time: 0, from: stance(a), stance: stance(b),
+        to: t, done: done, ms: shut ? TURN_MS * 0.8 : TURN_MS, board: board, flip: !fwd, landed: false, time: 0, from: stance(a), stance: stance(b),
         leaf: makeLeaf(r, l, board), shadow: el("i", "bk-blob"), block: null, opening: false
       };
       busy = true;
@@ -374,52 +386,29 @@
         if (turning !== T) return;
         if (start === null) start = now;
         var ms = now - start, P;
-        T.time = Math.min(1, ms / TURN_MS);
+        T.time = Math.min(1, ms / T.ms);
         P = ease(T.time);
-        T.landed = ms >= TURN_MS;
-        pose(T, P, Math.max(0, ms - TURN_MS) / 1000);
-        if (ms < TURN_MS + (board ? 0 : SETTLE_MS)) T.raf = requestAnimationFrame(tick);
+        T.landed = ms >= T.ms;
+        pose(T, P, Math.max(0, ms - T.ms) / 1000);
+        if (ms < T.ms + (board ? 0 : SETTLE_MS)) T.raf = requestAnimationFrame(tick);
         else endTurn();
       });
     }
 
-    /* ---- auto play ---- */
-    function filmOn() { return !!host.querySelector(".bk-video iframe, .bk-video video"); }
-    function setPlaying(on) {
-      playing = on;
-      clearTimeout(timer);
-      playBtn.textContent = on ? "Pause" : "Play";
-      if (on) wait();
-    }
-    function wait() {
-      var ms = views[v].reduce(function (sum, i) { return sum + (i == null ? 0 : book.pages[i].dwell); }, 0);
-      timer = setTimeout(step, views[v][0] != null && views[v][1] != null ? ms * 0.75 : ms);
-    }
-    function step() {
-      if (!playing) return;
-      if (document.hidden || !seen || filmOn() || zoom.open || busy) { timer = setTimeout(step, 1000); return; }
-      if (v < views.length - 1) { go(v + 1); wait(); }
-      else if (opts.onEnd) opts.onEnd();
-      else setPlaying(false);
-    }
-
     /* ---- input ---- */
     function turn(d) {
-      setPlaying(false);
       if (turning && turning.landed) endTurn();
       go(v + d);
     }
 
-    host.querySelector(".bk-bar").addEventListener("click", function (ev) {
-      var act = ev.target.getAttribute("data-act");
-      if (act === "contents") goPage(2);
-      else if (act === "prev") turn(-1);
-      else if (act === "next") turn(1);
-      else if (act === "play") {
-        if (!playing && v === views.length - 1) jump(0);
-        setPlaying(!playing);
-      }
-    });
+    /* shuts the book, then calls done: the back cover is opened again first, so the book always closes on its front */
+    function close(done) {
+      if (turning) endTurn();
+      if (zoom.open) zoom.close();
+      if (v === 0) { if (done) done(); return; }
+      if (v === views.length - 1) go(v - 1, function () { close(done); });
+      else go(0, done, true);
+    }
 
     var startX = null;
     view.addEventListener("pointerdown", function (ev) {
@@ -447,13 +436,11 @@
         goPage(+to.getAttribute("data-goto"));
       }
       if (z) {
-        setPlaying(false);
         var pic = z.querySelector("img"), big = zoom.querySelector("img");
         big.src = pic.src; big.alt = pic.alt;
         zoom.showModal();
       }
       if (play) {
-        setPlaying(false);
         var media, src = play.getAttribute("data-src");
         if (play.getAttribute("data-provider") === "youtube") {
           media = el("iframe");
@@ -471,11 +458,13 @@
 
     /* ---- size ---- */
     function fit() {
-      var width = view.clientWidth;
+      var room = opts.room ? opts.room() : null;
+      var width = room ? room.width : view.clientWidth;
       if (!width || !book) return;
       var narrow = width < 640;
       /* never rebuild under a film: turning the phone for full screen must not stop it */
-      if (narrow !== single && !document.fullscreenElement && !filmOn() && !busy) {
+      var filmOn = !!host.querySelector(".bk-video iframe, .bk-video video");
+      if (narrow !== single && !document.fullscreenElement && !filmOn && !busy) {
         var page = views[v][1] == null ? views[v][0] : views[v][1];
         single = narrow;
         views = makeViews();
@@ -483,15 +472,15 @@
         show(i);
       }
       var w = (single ? W : W * 2) + PADX * 2;
-      /* opts.vh: the most of the screen height the book may take */
-      var s = Math.min(width / w, Math.max(360, window.innerHeight * (opts.vh || 0.8)) / H, 1.15);
+      var tall = room ? room.height / (H + PADX * 2) : Math.max(360, window.innerHeight * (opts.vh || 0.8)) / H;
+      var s = Math.min(width / w, tall, room ? 1.25 : 1.15);
       var page = w - PADX * 2;
       stage.style.width = page + "px";
       stage.style.transform = "scale(" + s + ")";
-      stage.style.left = (width - page * s) / 2 + "px";
+      stage.style.left = (view.clientWidth - page * s) / 2 + "px";
       stage.style.top = PADY * s + "px";
       view.style.height = (H + PADY * 2) * s + "px";
-      view.style.marginBlock = -(PADY - 34) * s + "px";
+      view.style.marginBlock = room ? "0" : -(PADY - 34) * s + "px";
       host.classList.toggle("is-single", single);
     }
 
@@ -509,36 +498,36 @@
       var link = $(".bk-download");
       link.href = "assets/books/pdf/" + slug + ".pdf";
       link.setAttribute("download", slug + ".pdf");
+      link.title = "Download " + book.project.title + " (PDF)";
+      link.setAttribute("aria-label", link.title);
       host.classList.toggle("is-single", single);
       jump(0);
       fit();
-      if (playing) setPlaying(true);
       return true;
     }
 
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe(view);
     window.addEventListener("resize", fit);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.2 }).observe(view);
-    }
 
     if (opts.slug) open(opts.slug);
     /* set the pages again once the real fonts have arrived */
     NEXT.bookFonts().then(function () {
-      if (!book || filmOn()) return;
-      dropLeaf();
+      if (!book || host.querySelector(".bk-video iframe, .bk-video video")) return;
+      /* a turn in progress ends first, so that whoever asked for it still hears that it is done */
+      if (turning) endTurn();
       book = NEXT.bookPages(book.project.slug);
       views = makeViews();
       show(Math.min(v, views.length - 1));
-      if (playing) setPlaying(true);
     });
 
     return {
       open: open,
-      play: function () { setPlaying(true); },
-      stop: function () { setPlaying(false); },
       next: function () { turn(1); },
-      prev: function () { turn(-1); }
+      prev: function () { turn(-1); },
+      close: close,
+      fit: fit,
+      /* where the closed cover stands on the screen; the book must be closed */
+      coverBox: function () { return right.querySelector(".bk-box").getBoundingClientRect(); }
     };
   };
 })();

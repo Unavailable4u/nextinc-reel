@@ -7,6 +7,8 @@ NEXT.content = NEXT.content || {};
   NEXT.content["spherex-blink"] = {
     title: "SPHEREx Blink Comparator",
     subtitle: "Real infrared images of the sky, blinked so that whatever moves jumps out.",
+    films: { "spherex-film": { provider: "youtube", src: "foJBp059uTk", title: "SPHEREx Blink Comparator on film",
+      sub: "Looking for what moves", poster: S + "01-comparator.webp" } },
     chapters: [
       {
         title: "Looking for what moves",
@@ -15,7 +17,8 @@ NEXT.content = NEXT.content || {};
           "The pictures come from SPHEREx, a NASA space telescope that maps the whole sky in infrared light, in 102 colours, once every six months. That is far more than anyone could check by hand, and the sky is full of things that move, from asteroids to, perhaps, a planet nobody has seen.",
           "We built the comparator for the NASA Space Apps 2026 challenge **Planet X and SPHEREx**. It shows real SPHEREx images of one patch of sky on different dates, so that anything that moves stands out. Then it helps you decide what moved, and how far away it is.",
           { fig: S + "01-comparator.webp", w: 1200, h: 750, cap: "The comparator on the Pallas field. Detectors and blink controls on the left, the sky in the middle, what you have clicked on the right." },
-          { quote: "It finds candidates. It never claims a discovery." }
+          { quote: "It finds candidates. It never claims a discovery." },
+          { film: "spherex-film" }
         ]
       },
       {

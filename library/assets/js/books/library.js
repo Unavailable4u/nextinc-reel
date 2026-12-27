@@ -20,6 +20,8 @@
   var shut = root.querySelector("[data-close]");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var front = 0, held = -1, over = -1, busy = false, raf = 0, rested = 0;
+  /* stand-ins for books that are still on their way off one end of the row */
+  var ghosts = [];
 
   var reader = NEXT.bookReader(holder, {
     flat: true,
@@ -209,7 +211,7 @@
   function tick(now) {
     var moving = false, finished = [];
     raf = 0;
-    books.forEach(function (b) {
+    books.concat(ghosts).forEach(function (b) {
       var a = b.anim;
       if (!a) return;
       var k = Math.max(0, Math.min(1, (now - a.start) / a.ms)), e = ease(k);
@@ -225,23 +227,47 @@
     if (moving && !raf) raf = requestAnimationFrame(tick);
   }
 
-  /* the book that goes from one end of the row to the other fades out there and in here, without crossing the rest */
-  function around(e, from, to) {
-    var out = to.x > from.x ? -1 : 1, far = BW * to.s * 0.6, gone;
-    if (e < 0.5) {
-      gone = between(from, from, 0); gone.x += out * far; gone.o = 0;
-      return between(from, gone, e * 2);
-    }
-    gone = between(to, to, 0); gone.x -= out * far; gone.o = 0;
-    return between(gone, to, e * 2 - 1);
+  /* the path of a book coming in from beyond the edge; pointing at others does not disturb it */
+  function enter(e, from, to) { return between(from, to, e); }
+
+  /* The book that goes from one end of the row to the other leaves past one edge of the page while it comes in past
+     the other, both at once and at the pace of its neighbours. It stays solid: a faded 3D book is drawn flat by the
+     browser and loses its spine and page edges. A stand-in does the leaving, so the book itself can do the arriving. */
+  function wrap(i, to, ms) {
+    var b = books[i], from = b.pose, w = size().w, side = to.x > from.x ? -1 : 1;
+    /* room for the shadow as well as the book */
+    var was = reach(from, b.thick), will = reach(to, b.thick), pad = 70;
+    var leaves = side < 0 ? from.x + was.r + pad : w - from.x + was.l + pad;
+    var comes = side < 0 ? w - to.x + will.l + pad : to.x + will.r + pad;
+    var far = Math.max(leaves, comes, will.w);
+    var out = between(from, from, 0), start = between(to, to, 0);
+    out.x += side * far;
+    start.x -= side * far;
+
+    var node = b.node.cloneNode(true);
+    ["role", "tabindex", "aria-label"].forEach(function (a) { node.removeAttribute(a); });
+    node.setAttribute("aria-hidden", "true");
+    node.style.pointerEvents = "none";
+    scene.appendChild(node);
+    var ghost = { node: node, ink: node.querySelector(".lb-spine span"), pose: between(from, from, 0), anim: null };
+    ghost.anim = { from: ghost.pose, to: out, start: performance.now(), ms: ms, lift: 0, depth: node.style.zIndex,
+      done: function () { node.remove(); ghosts.splice(ghosts.indexOf(ghost), 1); } };
+    ghosts.push(ghost);
+
+    b.pose = start;
+    draw(b);
+    b.node.style.zIndex = depth(i);
+    move(i, to, { ms: ms, depth: depth(i), path: enter });
   }
 
   function row(ms, o) {
     books.forEach(function (b, i) {
-      var to = rowPose(i);
-      var wraps = b.pose && ms && Math.abs(to.x - b.pose.x) > BW * to.s * 2.4 && b.pose.rz === 0 && b.pose.ry > 20 && offset(i) !== 0;
-      if (wraps) b.node.style.zIndex = 1;
-      move(i, to, { ms: ms, depth: depth(i), path: wraps ? around : null, lift: o && o.lifted === i ? 160 : 0,
+      var to = rowPose(i), place = offset(i);
+      /* more than half the row away from where it last stood: it has gone off one end and belongs at the other */
+      var wraps = ms && !still.matches && b.pose && b.pose.rz === 0 && place !== 0 && Math.abs(place - b.place) > n / 2;
+      b.place = place;
+      if (wraps) { wrap(i, to, ms); return; }
+      move(i, to, { ms: ms, depth: depth(i), lift: o && o.lifted === i ? 160 : 0,
         done: o && o.done && i === front ? o.done : null });
     });
   }
@@ -262,8 +288,8 @@
     if (busy) return;
     if (held < 0) {
       books.forEach(function (b, k) {
-        /* one that is crossing from one end of the row to the other finishes first */
-        if (b.anim && b.anim.path === around) return;
+        /* one that is coming in from beyond the edge finishes first */
+        if (b.anim && b.anim.path === enter) return;
         move(k, rowPose(k), { ms: 520, depth: depth(k), path: drawOut });
       });
       return;

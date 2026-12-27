@@ -1266,3 +1266,15 @@ The row, hover, opening, swapping, closing, keyboard, direct links, resizing and
 Spacing and hover at 1856 x 983, 1400 x 900 and 1366 x 650, the row over several turns, a 390 px screen, and opening, swapping and closing, in Chromium.
 
 **Not checked.** Safari, Firefox and a real phone.
+
+
+## Library patch 13 - A solid row, a larger open book, no lost clicks
+
+**What changed**
+- A book going from one end of the row to the other no longer fades. It slides off one edge while it comes in from the other, so its spine and page edges stay on.
+- The open book fills the height of the screen, and its bookmark is shorter.
+- Clicks during a page turn are kept: the turn speeds up and the next one follows. A single turn is 0.7 s, was 0.9 s.
+
+**Run after applying:** nothing. Refresh the page.
+
+**Not checked.** Safari, Firefox and a real phone.

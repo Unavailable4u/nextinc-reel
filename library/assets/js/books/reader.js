@@ -17,7 +17,12 @@
   var SQ = 14, BOARD_W = W + SQ, BOARD_H = H + SQ * 2, BOARD_T = 7, THIN = 16, PERSPECTIVE = 2600;
 
   /* one turn: the film's 54 frames at 60 fps; then the free edge settles */
-  var TURN_MS = 900, SETTLE_MS = 320, STRIPS = 18;
+  var TURN_MS = 700, SETTLE_MS = 320, STRIPS = 18;
+  /* how much faster a turn runs while more clicks are waiting behind it */
+  var HURRY = 3.2;
+  /* a book with a room of its own: from the head of the board to the tip of the bookmark, and a farther eye, so a
+     turning page does not rise far past the edges of the screen */
+  var ROOM_H = 706, ROOM_EYE = 4200;
   var BEND = { curl: 38 * Math.PI / 180, curlPow: 1.4, wPow: 1.6, lag: 0.12 };
   var FLUTTER = { angle: 2.5 * Math.PI / 180, tau: 0.12, hz: 9 };
   var BLOB = { max: 0.34, contact: 9, spread: 0.8 };
@@ -71,7 +76,8 @@
 
   NEXT.bookReader = function (host, opts) {
     var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var book, views = [], v = 0, single = false, busy = false;
+    var book, views = [], v = 0, goal = 0, single = false, busy = false, closing = false;
+    var eye = opts.room ? ROOM_EYE : PERSPECTIVE;
     var turning = null;
 
     host.classList.add("bk", "bk-reader");
@@ -170,6 +176,7 @@
 
     /* to another place without a turn (a new book, back to the start): nothing slides about, the book fades in */
     function jump(t) {
+      goal = t;
       show(t);
       if (!opts.flat && !still.matches && stage.animate) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
     }
@@ -274,7 +281,7 @@
         return T.flip ? Math.PI - a : a;
       }
       function see(px, pz) {
-        var s = PERSPECTIVE / (PERSPECTIVE - pz);
+        var s = eye / (eye - pz);
         return { x: eyeX + (spine + px - eyeX) * s, y: eyeY + (head - eyeY) * s, h: height * s };
       }
       function put(node, width, a, b) { drape(node, width, height, a.x, a.y, a.h, b.x, b.y, b.h); }
@@ -342,7 +349,14 @@
       var t = 0;
       views.forEach(function (w, k) { if (w.indexOf(i) > -1) t = k; });
       if (turning) endTurn();
-      go(t);
+      goal = t;
+      if (Math.abs(t - v) > 1) jump(t);
+      else advance();
+    }
+
+    /* one page on towards the place the clicks have asked for */
+    function advance() {
+      if (!busy && !closing && goal !== v) go(v + (goal > v ? 1 : -1));
     }
 
     /* done: called when the book has arrived. shut: swing straight to the front cover from wherever the book is open */
@@ -362,7 +376,7 @@
       /* one page at a time, only the front cover swings: at the end the last page lifts off the closed book */
       var board = single ? r === 0 : r === 0 || l === 0 || r === last || l === last;
       var T = {
-        to: t, done: done, ms: shut ? TURN_MS * 0.8 : TURN_MS, board: board, flip: !fwd, landed: false, time: 0, from: stance(a), stance: stance(b),
+        to: t, done: done, rate: done || goal === t ? 1 : HURRY, ms: shut ? TURN_MS * 0.8 : TURN_MS, board: board, flip: !fwd, landed: false, time: 0, from: stance(a), stance: stance(b),
         leaf: makeLeaf(r, l, board), shadow: el("i", "bk-blob"), block: null, opening: false
       };
       busy = true;
@@ -381,29 +395,41 @@
       spread.appendChild(T.leaf.el);
       pose(T, 0, 0);
 
-      var start = null;
+      var before = null, ms = 0;
       T.raf = requestAnimationFrame(function tick(now) {
         if (turning !== T) return;
-        if (start === null) start = now;
-        var ms = now - start, P;
+        if (before !== null) ms += (now - before) * T.rate;
+        before = now;
+        var P;
         T.time = Math.min(1, ms / T.ms);
         P = ease(T.time);
         T.landed = ms >= T.ms;
         pose(T, P, Math.max(0, ms - T.ms) / 1000);
-        if (ms < T.ms + (board ? 0 : SETTLE_MS)) T.raf = requestAnimationFrame(tick);
-        else endTurn();
+        /* the free edge settles only when no more clicks are waiting */
+        var waiting = !T.done && goal !== T.to;
+        if (ms < T.ms + (board || waiting ? 0 : SETTLE_MS)) T.raf = requestAnimationFrame(tick);
+        else { endTurn(); advance(); }
       });
     }
 
     /* ---- input ---- */
     function turn(d) {
+      if (closing || !book) return;
+      var t = Math.max(0, Math.min(views.length - 1, goal + d));
+      if (t === goal) return;
+      goal = t;
+      /* a click during a turn is never dropped: a landed page finishes now, one in the air speeds up */
       if (turning && turning.landed) endTurn();
-      go(v + d);
+      if (turning) turning.rate = HURRY;
+      else advance();
     }
 
     /* shuts the book, then calls done: the back cover is opened again first, so the book always closes on its front */
     function close(done) {
+      /* clicks that were still waiting are forgotten */
+      closing = true;
       if (turning) endTurn();
+      goal = v;
       if (zoom.open) zoom.close();
       if (v === 0) { if (done) done(); return; }
       if (v === views.length - 1) go(v - 1, function () { close(done); });
@@ -469,16 +495,18 @@
         single = narrow;
         views = makeViews();
         for (var i = 0; i < views.length; i++) if (views[i].indexOf(page) > -1) break;
+        goal = i;
         show(i);
       }
       var w = (single ? W : W * 2) + PADX * 2;
-      var tall = room ? room.height / (H + PADX * 2) : Math.max(360, window.innerHeight * (opts.vh || 0.8)) / H;
-      var s = Math.min(width / w, tall, room ? 1.25 : 1.15);
+      var tall = room ? (room.height - 16) / ROOM_H : Math.max(360, window.innerHeight * (opts.vh || 0.8)) / H;
+      var s = Math.min(width / w, tall, room ? 2 : 1.15);
       var page = w - PADX * 2;
       stage.style.width = page + "px";
       stage.style.transform = "scale(" + s + ")";
       stage.style.left = (view.clientWidth - page * s) / 2 + "px";
-      stage.style.top = PADY * s + "px";
+      /* in a room, head of the board and tip of the bookmark sit the same distance from the edges */
+      stage.style.top = (PADY - (room ? ROOM_H / 2 - BOARD_H / 2 : 0)) * s + "px";
       view.style.height = (H + PADY * 2) * s + "px";
       view.style.marginBlock = room ? "0" : -(PADY - 34) * s + "px";
       host.classList.toggle("is-single", single);
@@ -494,7 +522,8 @@
       host.style.setProperty("--t", look.thick || 72);
       views = makeViews();
       view.setAttribute("aria-label", book.project.title + ". Use the arrow keys to turn pages.");
-      v = 0;
+      v = goal = 0;
+      closing = false;
       var link = $(".bk-download");
       link.href = "assets/books/pdf/" + slug + ".pdf";
       link.setAttribute("download", slug + ".pdf");
@@ -517,7 +546,8 @@
       if (turning) endTurn();
       book = NEXT.bookPages(book.project.slug);
       views = makeViews();
-      show(Math.min(v, views.length - 1));
+      goal = Math.min(v, views.length - 1);
+      show(goal);
     });
 
     return {

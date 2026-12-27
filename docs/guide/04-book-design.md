@@ -1,6 +1,6 @@
 # 04 - Book design
 
-Four books, one per project, in the site's order: **Vol. I Mini Me, Vol. II SPHEREx Blink Comparator, Vol. III MiniLocker, Vol. IV Next Inc. Immersive.** The volume numbers are a design device (small, on the spine and the label); they are not a claim about order of creation.
+Four books, one per project, in the site's order: **Vol. I MiniMe, Vol. II SPHEREx Blink Comparator, Vol. III MiniLocker, Vol. IV Next Inc. Immersive.** The volume numbers are a design device (small, on the spine and the label); they are not a claim about order of creation.
 
 ## 1. The physical object (all four)
 
@@ -9,13 +9,13 @@ Four books, one per project, in the site's order: **Vol. I Mini Me, Vol. II SPHE
 | Trim size | **15.2 x 22.9 cm** (6 x 9 in) | portrait trade hardcover, aspect 0.664 |
 | Board thickness | 0.30 cm | the cover boards |
 | Square (board overhang) | 0.30 cm top, bottom and fore-edge | the boards stick out past the page block |
-| Spine thickness | Mini Me **2.4 cm**, SPHEREx **1.8 cm**, MiniLocker **2.0 cm**, Immersive **1.6 cm** | different thicknesses are the first thing that makes the pile believable |
+| Spine thickness | MiniMe **2.4 cm**, SPHEREx **1.8 cm**, MiniLocker **2.0 cm**, Immersive **1.6 cm** | different thicknesses are the first thing that makes the pile believable |
 | Spine shape | gently rounded (back rounded, hinge groove 0.5 cm from the spine edge) | |
 | Page block | slab with fore-edge texture, plus **up to 12 real animated sheets** at any time | the rest is texture |
 | Implied page count | 160-256 | for the viewer, a thick book; never stated on screen |
 | Head and tail band | cloth, two colours | thin, 1.2 cm wide at the top and bottom of the spine inside |
 | Ribbon marker | crimson `#C0102C`, 0.6 cm wide, 3 cm tail | marks the "middle" page the riffle lands on |
-| Weight (for the motion) | Mini Me 560 g, SPHEREx 440 g, MiniLocker 490 g, Immersive 400 g | sets spring stiffness and sway (heavier: slower, smaller sway) |
+| Weight (for the motion) | MiniMe 560 g, SPHEREx 440 g, MiniLocker 490 g, Immersive 400 g | sets spring stiffness and sway (heavier: slower, smaller sway) |
 
 The numbers live in `src/config/books.ts`. Nothing about a book is hard-coded in `Book.tsx`.
 
@@ -23,7 +23,7 @@ The numbers live in `src/config/books.ts`. Nothing about a book is hard-coded in
 
 - **Typeface:** CMU Serif for everything (the site's face), CMU Typewriter Text only for addresses and the status line.
 - **Publisher's mark:** the crimson italic **x** (from `nextinc/scripts/brand/glyph-x.json`), small, at the foot of every spine and on every title page. It is the only thing that is the same on all four spines. It is not a new logo; it is the site's mark.
-- **Authors:** `Arib Labib`, `Shuaib Islam`, `Shaikh Muhammad` (site order, from `team.js`, names only, no roles: D-14) at the foot of every front cover, in small caps.
+- **Authors:** `Shuaib Islam`, `Shaikh Muhammad` (site order, from `team.js`, names only, no roles: D-14) at the foot of every front cover, in small caps.
 - **Not on the books:** no NASA, Vultr or other third-party logos; no prices; no "award" claims; no invented numbers.
 
 ## 3. The four covers
@@ -34,8 +34,8 @@ Colours below come from your own cover images (sampled) and from the site's pale
 
 | Element | Design |
 |---|---|
-| Cloth | near-black, slightly cool (`#0D0D0D` as in the Mini Me cover art), matte, faint weave |
-| Logo (top, centred, about 3.4 cm wide) | the Mini Me mark, **rose-red foil** (`#FF2351`), foil-stamped (metal, debossed). Source: `nextinc/assets/img/brand/mini-me-logo.png` (512 x 512 raster). **Patch 08 vectorises it** (trace the shape into an SVG path, keep the file in `public/brand/`) because foil masks need clean edges. |
+| Cloth | near-black, slightly cool (`#0D0D0D` as in the MiniMe cover art), matte, faint weave |
+| Logo (top, centred, about 3.4 cm wide) | the MiniMe mark, **rose-red foil** (`#FF2351`), foil-stamped (metal, debossed). Source: `nextinc/assets/img/brand/mini-me-logo.png` (512 x 512 raster). **Patch 08 vectorises it** (trace the shape into an SVG path, keep the file in `public/brand/`) because foil masks need clean edges. |
 | Title | `MiniMe` in CMU Serif Bold, 40 pt, warm off-white foil `#E9E2D4`, centred at 40% height |
 | Tag line | `Describe a task. Get a team.` in italic, small, from your cover art (it is already public on your cover) |
 | Authors | foot, small caps, off-white at 70% |
@@ -101,7 +101,7 @@ Page size 15.2 x 22.9 cm painted at **2048 x 3072** (134.7 px/cm). Margins: inne
 
 QR code rules (so they scan from the video): modules dark `#16120E` on a **light** quiet zone (at least 4 modules wide), error correction level **M**, no logo in the centre, printed at least 3.4 cm square, flat (no page bend) during the hold, and no blur. Patch 09's `npm run qr:check` decodes them from rendered stills.
 
-## 5. Which pages appear in which shot (Mini Me)
+## 5. Which pages appear in which shot (MiniMe)
 
 | Shot | Left page | Right page |
 |---|---|---|
@@ -130,4 +130,4 @@ Labels (S23), one per book, on the beat:
                          2026 - coming soon
 ```
 
-The first line CMU Serif Italic 26 px; the second line mono 18 px; both read from the data (`title`, `year`, `status`). The status words are the data's words. Mini Me stays **coming soon**.
+The first line CMU Serif Italic 26 px; the second line mono 18 px; both read from the data (`title`, `year`, `status`). The status words are the data's words. MiniMe stays **coming soon**.

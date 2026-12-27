@@ -28,7 +28,7 @@ export interface FilmData {
 
 export interface PageData {
   id: BookId;
-  /** the title as set on the book (D-08: Mini Me is "MiniMe") */
+  /** the title as set on the book (D-08: MiniMe is "MiniMe") */
   title: TitlePart[];
   volumeNumeral: string;
   /** the data's one-line summary */

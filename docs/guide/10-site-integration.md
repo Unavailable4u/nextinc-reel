@@ -31,7 +31,7 @@ The home page already has the slot. This is the exact procedure, taken from `nex
 
 The film has no speech. Provide a short description wherever the site's data model allows (in the YouTube description at least, and in the film's `sub` field if it fits):
 
-> A hand-held view of a dark desk. Three hardcover books lie in a pile. One is lifted and opened: pages show a project's abstract, screenshots, a film thumbnail and QR codes. A second book follows. Then four books, one per Next Inc. project (Mini Me, SPHEREx Blink Comparator, MiniLocker and Next Inc. Immersive), stand on a small riser. The Next Inc. logo appears.
+> A hand-held view of a dark desk. Three hardcover books lie in a pile. One is lifted and opened: pages show a project's abstract, screenshots, a film thumbnail and QR codes. A second book follows. Then four books, one per Next Inc. project (MiniMe, SPHEREx Blink Comparator, MiniLocker and Next Inc. Immersive), stand on a small riser. The Next Inc. logo appears.
 
 ## 4. Updating the film later
 

@@ -63,7 +63,7 @@ const ANCHOR_OBJECT_NAME: Record<AnchorName, string> = {
  * and the wear and dust decals), built once per book from `spec.colors`. Pure props in, geometry out: nothing here reads a frame.
  *
  * Units are centimetres. The book's own frame has X from the spine to the fore-edge, Y up from the underside of the back board and Z from
- * head to tail; `pose` places that frame in the world. A closed Mini Me is 15.2 x 22.9 x 3.0 cm.
+ * head to tail; `pose` places that frame in the world. A closed MiniMe is 15.2 x 22.9 x 3.0 cm.
  */
 export const Book = React.forwardRef<BookHandle, BookProps>(function Book(
   { id, coverAngle = 0, turned = 0, pose = { position: [0, 0, 0] }, ribbonSwing = 0, ribbonSag = 0.25, castShadow = true, receiveShadow = true, textured = true, wear = 1, dust = 0, covers = true, slots = {}, children },

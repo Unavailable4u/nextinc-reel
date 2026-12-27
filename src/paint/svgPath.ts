@@ -1,7 +1,7 @@
 // SVG PATHS FOR PAINTED SURFACES (Patch 08). Pure functions: a path string in, numbers out. Nothing here draws by itself.
 //
 // WHY: the foil masks need clean outlines, and three things on the covers are paths that must be used exactly and never redrawn by
-// eye: the traced Mini Me mark (`public/brand/mini-me-mark.svg`), the x of the site (`public/site/brand/glyph-x.json`) and the arcs of
+// eye: the traced MiniMe mark (`public/brand/mini-me-mark.svg`), the x of the site (`public/site/brand/glyph-x.json`) and the arcs of
 // the Blast Radius dial (`arcPath` in `brand.ts`). All three arrive as SVG path data; this file turns them into one small form.
 //
 // THE FORM. A path is a list of four kinds of command, all absolute: M (move), L (line), C (cubic Bezier) and Z (close). Every other

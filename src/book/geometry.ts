@@ -3,7 +3,7 @@
 // from here and measure it.
 //
 // THE BOOK FRAME (cm). X from the spine (-W/2) to the fore-edge (+W/2); Y up, 0 at the underside of the back board; Z from the head
-// (-H/2) to the tail (+H/2). Closed, the book is W x H x T with T = spine + 2 x board (Mini Me 15.2 x 22.9 x 3.0).
+// (-H/2) to the tail (+H/2). Closed, the book is W x H x T with T = spine + 2 x board (MiniMe 15.2 x 22.9 x 3.0).
 //
 //   y = T      ------------------------------  front board  (it swings open about the hinge axis)
 //   y = b+t    ------------------------------  inner face of the front board, pasted down with endpaper

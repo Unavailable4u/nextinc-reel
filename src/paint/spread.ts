@@ -2,7 +2,7 @@
 // at `leftIndex` (an even index; the back of the book has only a left page). The pages are painted once per book and kept in the cache of
 // `src/paint/pages/index.ts`; `prepareAct` and `disposeAct` keep ONE book's pages alive at once (guide 02: 512 MB), by act:
 //
-//   Mini Me's pages are alive in Acts 3 to 5 (S06 to S14), MiniLocker's in Act 6 (S18 to S20); SPHEREx and Immersive stay closed all film.
+//   MiniMe's pages are alive in Acts 3 to 5 (S06 to S14), MiniLocker's in Act 6 (S18 to S20); SPHEREx and Immersive stay closed all film.
 //
 // Nothing here bends or animates a page (Patch 10 does that): it hands out flat canvases.
 

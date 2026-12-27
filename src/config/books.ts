@@ -46,7 +46,7 @@ export interface BookSpec {
     ribbon: string;
     /** the foil stamping: `primary` is the mark or the rings, `secondary` the title (guide 04 section 3). Foil is metal, so this is its reflectance. */
     foil: { primary: string; secondary: string };
-    /** a dye on the head (top) edge of the page block, if the book has one: Mini Me's rose-red top edge */
+    /** a dye on the head (top) edge of the page block, if the book has one: MiniMe's rose-red top edge */
     headStain?: string;
   };
   /** the seeded imperfections (guide 03 section 6): the same seed always gives the same book */
@@ -90,7 +90,7 @@ const CRIMSON = "#C0102C";
 
 const base = { trimW: BOOK_TRIM.w, trimH: BOOK_TRIM.h, board: 0.3, square: 0.3 } as const;
 
-/** Vol. I to Vol. IV. Spines: Mini Me 2.4, SPHEREx 1.8, MiniLocker 2.0, Immersive 1.6 cm (guide 04). */
+/** Vol. I to Vol. IV. Spines: MiniMe 2.4, SPHEREx 1.8, MiniLocker 2.0, Immersive 1.6 cm (guide 04). */
 export const BOOKS: Record<BookId, BookSpec> = {
   "mini-me": {
     id: "mini-me",
@@ -137,7 +137,7 @@ export const BOOKS: Record<BookId, BookSpec> = {
 
 export const getBookSpec = (id: BookId): BookSpec => BOOKS[id];
 
-/** The closed book's thickness: the page block plus the two boards. Mini Me: 2.4 + 2 x 0.3 = 3.0 cm. */
+/** The closed book's thickness: the page block plus the two boards. MiniMe: 2.4 + 2 x 0.3 = 3.0 cm. */
 export const closedThickness = (spec: BookSpec): number => spec.spine + 2 * spec.board;
 /** How many sheets can be turned (each sheet is two pages). */
 export const sheetCount = (spec: BookSpec): number => spec.pages / 2;

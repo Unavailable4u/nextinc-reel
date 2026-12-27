@@ -166,7 +166,7 @@ test("patch 18: the lift is S04's at a speed of 1.3: the press on 3000, the rise
   eq(t.riseStart, 3006);
   eq(t.riseEnd, 3065);
   truthy(t.settled <= 3119, `settled on ${t.settled}`);
-  truthy(t.riseFrames < liftTimes("mini-me", 960).riseFrames, "faster than Mini Me's");
+  truthy(t.riseFrames < liftTimes("mini-me", 960).riseFrames, "faster than MiniMe's");
   near(getBookPose("minilocker", 2999)!.position[1], 2.4, 1e-9, "MiniLocker lies on SPHEREx (2.4 cm) until the press");
 });
 
@@ -188,7 +188,7 @@ test("patch 18: one short riffle of 10 sheets, 56 frames from 3510 to the last l
   eq(RIFFLE.riffle, 10);
   eq(f.total, 56);
   eq(f.last, 3566);
-  truthy(f.total < 110 / 1.3, "shorter than Mini Me's riffle by more than the 30 percent");
+  truthy(f.total < 110 / 1.3, "shorter than MiniMe's riffle by more than the 30 percent");
   eq(BOOKS.minilocker.pages / 2, 112);
   near(turnedAt(3509, TURNS), 0, 1e-9);
   near(turnedAt(3566, TURNS), 48, 1e-9, "the middle of the block (a little under: 48 of 112)");
@@ -273,7 +273,7 @@ test("patch 18: the carry starts from the hold without a jump: the sway stays of
   near((b.pitchDeg ?? 0) - (a.pitchDeg ?? 0), 0, 0.05, "no turn at the hand-over");
   near(b.pitchDeg ?? 0, 80, 1e-6, "the carry starts from the reading pitch");
   near(b.yawDeg ?? 0, 0, 1e-6);
-  // Mini Me's carry, which is outside every steady range, is exactly what it was
+  // MiniMe's carry, which is outside every steady range, is exactly what it was
   eq(bookSteadyGain(2900), 1);
 });
 
@@ -289,7 +289,7 @@ test("patch 18: the orbit of S17 starts after the lift settled, crosses yaw 0 on
   near(trackAt(HERO.yaw, 3356), 0, 1e-9);
   eq(HERO.specularFrameBook2, 3240);
   eq(3240 % BEAT, 0);
-  truthy(heroOffsetAt(3241).yawDeg > heroOffsetAt(3239).yawDeg, "it crosses 3240 moving the way Mini Me's sweep does");
+  truthy(heroOffsetAt(3241).yawDeg > heroOffsetAt(3239).yawDeg, "it crosses 3240 moving the way MiniMe's sweep does");
   for (let f = 2880; f <= 3360; f += 20) eq(heroOffsetAt(f).pitchDeg, 0, `no tilt before the cover opens (${f})`);
   near(trackAt(HERO.pitch, 3450), -10, 1e-9);
   near(trackAt(HERO.pitch, 3510), -10, 1e-9);
@@ -462,7 +462,7 @@ test("patch 18: the gallery shows the four cropped screenshots, never a raw capt
   eq(new Set(shots.map((s) => s.file)).size, 4);
 });
 
-test("patch 18: MiniLocker's pages are alive in Act 6 (frames 3000-3959) and only then; Mini Me's are freed there", () => {
+test("patch 18: MiniLocker's pages are alive in Act 6 (frames 3000-3959) and only then; MiniMe's are freed there", () => {
   eq(actAt(3000), 6);
   eq(actAt(3959), 6);
   eq(booksAliveInAct(6).join(","), "minilocker");

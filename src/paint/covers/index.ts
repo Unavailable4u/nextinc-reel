@@ -3,7 +3,7 @@
 //   coverDataFor(id)               the data of a cover (selectors and `bookText.ts`)
 //   planFor(id, tokens)            the plan: pure, runs in Node, is what the tests read
 //   paintCover(id, data, tokens)   the three canvases of every surface, cached by content hash
-//   loadArtwork(id)                the browser's whole job: fonts, the Mini Me mark file, the plan, the canvases and the normal maps
+//   loadArtwork(id)                the browser's whole job: fonts, the MiniMe mark file, the plan, the canvases and the normal maps
 //
 // THE CACHE KEY is a hash of everything a cover depends on: the config numbers (`COVER`, `COVER_STYLE`, `COVER_ART`, the deboss
 // step, with `COVER.version`), the data the cover prints, the book's colours and seeds and the text of the mark file. Change any of
@@ -98,7 +98,7 @@ export function clearCoverCache(): void {
 // the browser's job
 // ---------------------------------------------------------------------------------------------------------------------------
 
-/** The traced Mini Me mark, or null when the file is missing (a dev server answers a missing file with its own page, so look for an svg). */
+/** The traced MiniMe mark, or null when the file is missing (a dev server answers a missing file with its own page, so look for an svg). */
 async function loadMarkSvg(): Promise<string | null> {
   try {
     const res = await fetch(staticFile(COVER_FILES.miniMeMark));
@@ -121,7 +121,7 @@ const loading = new Map<BookId, Promise<Artwork>>();
 
 /**
  * Everything one book's covers need, in the browser: waits for the site's fonts (and checks every face is really loaded, because a cover
- * painted in a fallback face must not be cached), reads the mark file for Mini Me, plans, paints. One promise per book, shared.
+ * painted in a fallback face must not be cached), reads the mark file for MiniMe, plans, paints. One promise per book, shared.
  */
 export function loadArtwork(id: BookId): Promise<Artwork> {
   const hit = loading.get(id);

@@ -32,7 +32,7 @@
   "site": {
     "name": "Next Inc.",
     "url": "https://www.wearenext.tech",
-    "email": "ariblabib360@gmail.com",
+    "email": "sayadssb@gmail.com",
     "tagline": "Where research becomes working software.",
     "blurb": "Next Inc. is an innovation lab and full-stack technology partner. We bridge the gap between cutting-edge research and practical application — web and app development, enterprise SaaS, and sophisticated AI and LLM modeling.",
     "hubs": [
@@ -130,9 +130,9 @@
         "tag": "USA · Bangladesh"
       },
       {
-        "n": 3,
+        "n": 2,
         "label": "Founders",
-        "tag": "CEO · CTO · COO"
+        "tag": "CEO · CTO"
       },
       {
         "n": 4,
@@ -158,13 +158,13 @@
   "projects": [
     {
       "slug": "mini-me",
-      "title": "Mini Me",
+      "title": "MiniMe",
       "year": 2026,
       "category": "ai",
       "status": "coming-soon",
       "featured": true,
       "summary": "A personal AI workspace where specialised agents work on the task you describe.",
-      "abstract": "Mini Me is a personal, workspace-centred AI environment built around chat. You describe a task, and specialised agents for research, writing, review and testing work on it inside a workspace that keeps your context, sources and notes. It is our flagship product.",
+      "abstract": "MiniMe is a personal, workspace-centred AI environment built around chat. You describe a task, and specialised agents for research, writing, review and testing work on it inside a workspace that keeps your context, sources and notes. It is our flagship product.",
       "role": "Flagship product — concept, design, engineering",
       "tags": [
         "multi-agent",
@@ -285,7 +285,7 @@
     },
     {
       "id": "mini-me-chat-film",
-      "title": "Mini Me — The Chat tab",
+      "title": "MiniMe — The Chat tab",
       "sub": "A first look at the Chat tab",
       "duration": "1:03",
       "year": 2026,
@@ -300,16 +300,8 @@
   ],
   "team": [
     {
-      "name": "Arib Labib",
-      "role": "Member",
-      "photo": "assets/img/team/arib-labib.jpg",
-      "webp": "assets/img/team/arib-labib.webp",
-      "w": 400,
-      "h": 400
-    },
-    {
       "name": "Shuaib Islam",
-      "role": "Co-Founder & CTO",
+      "role": "Co-Founder & CEO",
       "photo": "assets/img/team/shuaib-islam.jpg",
       "webp": "assets/img/team/shuaib-islam.webp",
       "w": 596,
@@ -317,7 +309,7 @@
     },
     {
       "name": "Shaikh Muhammad",
-      "role": "Co-Founder & COO",
+      "role": "Co-Founder & CTO",
       "photo": "assets/img/team/shaikh-muhammad.jpg",
       "webp": "assets/img/team/shaikh-muhammad.webp",
       "w": 449,

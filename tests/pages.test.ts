@@ -54,7 +54,7 @@ const ofType = (id: BookId, type: string): PagePlan[] => book(id).filter((p) => 
 // the page lists
 // ---------------------------------------------------------------------------------------------------------------------------
 
-test("pages: the lists are the ones of guide 04 (Mini Me 13 pages, MiniLocker 7), parity decides the side, spreads pair even with odd", () => {
+test("pages: the lists are the ones of guide 04 (MiniMe 13 pages, MiniLocker 7), parity decides the side, spreads pair even with odd", () => {
   eq(pagesOf("mini-me").length, 13);
   eq(pagesOf("minilocker").length, 7);
   eq(sideOf(0), "left");
@@ -186,7 +186,7 @@ test("pages: body text stops at a whole sentence (the abstract page, its continu
   }
 });
 
-test("pages: minime.app and the Mini Me film poster are nowhere (D-17, D-20)", () => {
+test("pages: minime.app and the MiniMe film poster are nowhere (D-17, D-20)", () => {
   for (const id of BOOK_IDS) {
     for (const p of book(id)) {
       for (const t of texts(p)) truthy(!/minime\.app/i.test(t.text), `${id} ${p.index}: "${t.text}"`);
@@ -214,12 +214,12 @@ test("P-END: the endpaper's pattern, two tiles across, and no text", () => {
   }
 });
 
-test("P-HALF and P-TITLE: the title as set on the book (MiniMe, one word) and the three authors", () => {
+test("P-HALF and P-TITLE: the title as set on the book (MiniMe, one word) and the authors", () => {
   const half = ofType("mini-me", "P-HALF")[0];
   eq(texts(half).map((t) => t.text).join(""), "MiniMe");
   const title = ofType("mini-me", "P-TITLE")[0];
   const names = pagesData("mini-me").authors;
-  eq(names.length, 3);
+  eq(names.length, 2);
   for (const n of names) truthy(texts(title).some((t) => t.text === n), `${n} is on the title page`);
   truthy(texts(title).some((t) => t.text === String(pagesData("mini-me").year)), "the year");
   truthy(title.ops.some((o) => o.kind === "shape" && o.fill === "#FF2351" || o.kind === "shape" && o.alpha === 1), "the crimson x");

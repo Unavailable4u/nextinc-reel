@@ -31,7 +31,7 @@ const CROPS = [
   { from: "mini-me/image copy 9.png", to: "mini-me/05-plan-blueprint.png", box: CAPTURE_1080 },
   { from: "mini-me/image copy 10.png", to: "mini-me/06-build.png", box: CAPTURE_864 },
   // MiniLocker (Patch 18): the four screenshots of the gallery spread, in the order of content/books.md. The captures are the 1920 x 1080 full-screen ones of
-  // minilocker-film/public/deck/ (guide 07: the same browser strip, address bar and task bar as Mini Me's, so the same box). The box was NOT measured on these files
+  // minilocker-film/public/deck/ (guide 07: the same browser strip, address bar and task bar as MiniMe's, so the same box). The box was NOT measured on these files
   // (they are not in this repository yet): look at each crop once, and if a strip of the tab bar, the address, the task bar or a masked field is left, change the box.
   { from: "minilocker/attacklab_complete.png", to: "minilocker/01-attacklab-complete.png", box: CAPTURE_1080 },
   { from: "minilocker/session.png", to: "minilocker/02-session.png", box: CAPTURE_1080 },

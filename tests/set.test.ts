@@ -358,8 +358,8 @@ test("dust: what stirs it is the ledger's lifts, closes and set-downs, in order,
   eq(s[0].strength, DUST.events.lift);
   eq(s[1].strength, DUST.events.close);
   eq(s[2].strength, DUST.events.setDown);
-  truthy(s[0].frame > 960 && s[0].frame < 1100, `Mini Me's rise begins ${s[0].frame}, after the press from 960`);
-  truthy(s[2].frame > 2880 && s[2].frame < 3000, `Mini Me touches down ${s[2].frame}, inside its carry`);
+  truthy(s[0].frame > 960 && s[0].frame < 1100, `MiniMe's rise begins ${s[0].frame}, after the press from 960`);
+  truthy(s[2].frame > 2880 && s[2].frame < 3000, `MiniMe touches down ${s[2].frame}, inside its carry`);
   truthy(s[3].frame > 3000 && s[3].frame < 3100, "MiniLocker's rise");
   // a set-down puff is over the book that touched
   near(s[2].X, besidePose("mini-me").position[0], 1e-9);

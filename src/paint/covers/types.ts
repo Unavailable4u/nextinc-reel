@@ -109,7 +109,7 @@ export interface CoverData {
 export interface CoverTokens {
   spec: BookSpec;
   measure: Measure;
-  /** the text of `public/brand/mini-me-mark.svg`, or null when the file is missing (Mini Me only; the plan then carries a note) */
+  /** the text of `public/brand/mini-me-mark.svg`, or null when the file is missing (MiniMe only; the plan then carries a note) */
   miniMeMarkSvg: string | null;
 }
 

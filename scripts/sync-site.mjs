@@ -71,11 +71,11 @@ const shortCommit = commit.startsWith("unknown") ? "no git" : commit.slice(0, 8)
 const dirty = (git("status", "--porcelain", "--", "assets/data") ?? "").length > 0;
 
 // ---- media the books need ----
-// Mini Me's cover art AND its film poster are NOT copied: both show "Try MiniMe" and a product address (minime.app) that the
+// MiniMe's cover art AND its film poster are NOT copied: both show "Try MiniMe" and a product address (minime.app) that the
 // site's own briefs say does not exist (guide 07 section 4, D-17). Found while building Patch 01: the guide names only the cover.
 // Patch 09 makes the film thumbnail from the laptop/app part of the poster (a crop that excludes the left text column).
 const DO_NOT_COPY = new Map([
-  ["assets/img/projects/mini-me/cover.webp", "shows minime.app (D-17); the Mini Me book uses a real app screenshot instead"],
+  ["assets/img/projects/mini-me/cover.webp", "shows minime.app (D-17); the MiniMe book uses a real app screenshot instead"],
   ["assets/img/films/mini-me-chat-film.webp", "shows minime.app (D-17); Patch 09 crops the laptop part from the website copy for the film spread"],
 ]);
 function mediaList() {

@@ -20,7 +20,7 @@ export interface ScreenshotSpec {
 
 export interface BookText {
   slug: string;
-  /** the title as set on the cover (D-08: Mini Me is "MiniMe" on the book) */
+  /** the title as set on the cover (D-08: MiniMe is "MiniMe" on the book) */
   title: TitlePart[];
   /** the spine, top to bottom */
   spine: string;
@@ -38,7 +38,7 @@ export interface BookText {
    */
   figure?: ScreenshotSpec;
   /**
-   * P-FILM: a file under public/ that stands in for the film's own poster. Set only when the poster must not be used: Mini Me's poster
+   * P-FILM: a file under public/ that stands in for the film's own poster. Set only when the poster must not be used: MiniMe's poster
    * shows "Try MiniMe" and `minime.app` (D-17, D-20), and `npm run sync` does not copy it.
    */
   filmFrame?: string;

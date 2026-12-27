@@ -3,7 +3,7 @@
 // RIGHT page. A spread is therefore `(leftIndex, leftIndex + 1)` with an even `leftIndex`, and a page turn goes from one spread to the
 // next one, two indices on. The leaf whose front is index 1 has index 2 on its back (so P-BLANK is the back of P-HALF).
 //
-// MINI ME (the hero, guide 04 section 5):
+// MINIME (the hero, guide 04 section 5):
 //   S06 (0, 1) P-END | P-HALF      S07 (2, 3) P-BLANK | P-TITLE    S08 (4, 5) P-ABST | P-FIG
 //   S10-S11 (6, 7) P-GAL | P-GAL   S12 (8, 9) P-GAL | P-FILM       S13 (10, 11) P-COLO | P-LINK       S14 (12) P-BACK
 // MINILOCKER (the shorter sequence): (0, 1) P-COLO | P-TITLE, (2, 3) P-GAL | P-GAL, (4, 5) P-FILM | P-LINK, (6) P-BACK.
@@ -129,7 +129,7 @@ export function actOfShot(shotId: string): number {
 export const actAt = (frame: number): number => actOfShot(shotAt(frame).id);
 
 /**
- * The books whose PAGES are seen in an act: Mini Me's open in Acts 3 to 5 (S06 to S14), MiniLocker's in Act 6 (S18 to S20). The
+ * The books whose PAGES are seen in an act: MiniMe's open in Acts 3 to 5 (S06 to S14), MiniLocker's in Act 6 (S18 to S20). The
  * others are closed all film (SPHEREx and Immersive stand on the riser with their covers to the camera), so their pages are never painted.
  */
 export const BOOKS_OPEN_IN_ACT: Readonly<Record<number, readonly BookId[]>> = {

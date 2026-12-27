@@ -145,7 +145,7 @@ test("wear and dust: transparent decals that do not write depth and sit in front
 // the set a book needs
 // ---------------------------------------------------------------------------------------------------------------------------
 
-test("bookMaterials: the slab's six faces are in BoxGeometry's order, and only Mini Me's head is dyed", () => {
+test("bookMaterials: the slab's six faces are in BoxGeometry's order, and only MiniMe's head is dyed", () => {
   for (const id of BOOK_IDS) {
     const m = bookMaterials(BOOKS[id]);
     eq(m.slab.length, 6, `${id} six faces`);
@@ -153,7 +153,7 @@ test("bookMaterials: the slab's six faces are in BoxGeometry's order, and only M
     eq(m.slab[1], m.slab[2], `${id} the spine side and the top share the paper`);
     eq(m.slab[2], m.slab[3], `${id} the paper`);
     eq((m.slab[4] as THREE.MeshStandardMaterial).name, "edge", `${id} tail`);
-    if (id === "mini-me") eq((m.slab[5] as THREE.MeshStandardMaterial).name, "stained-edge", "Mini Me's head is dyed rose-red");
+    if (id === "mini-me") eq((m.slab[5] as THREE.MeshStandardMaterial).name, "stained-edge", "MiniMe's head is dyed rose-red");
     else eq(m.slab[5], m.slab[0], `${id} head is the plain edge`);
     eq(m.bands.length, 2, "two band stripes");
     eq(hex(m.bands[0].color), BOOKS[id].colors.band[0].toUpperCase(), `${id} band 0`);
@@ -267,7 +267,7 @@ test("slab: six faces in the order the materials expect (fore-edge +x, spine sid
   truthy(mean(0, "x") > 0 && mean(1, "x") < mean(0, "x"), "face 0 is the fore-edge");
   truthy(mean(2, "y") > mean(3, "y"), "face 2 is the top");
   truthy(mean(4, "z") > 0, "face 4 is the tail");
-  truthy(mean(5, "z") < 0, "face 5 is the head, which is where Mini Me's dye goes");
+  truthy(mean(5, "z") < 0, "face 5 is the head, which is where MiniMe's dye goes");
 });
 
 test("slab UV: the edge faces have v = y (the sheet lines stack up the block) and u along the edge, in cm", () => {

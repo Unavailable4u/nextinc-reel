@@ -105,7 +105,7 @@ npm run lib:covers
 
 This renders the covers your film already paints into `library/assets/books/covers/`. The first run may download Remotion's browser.
 
-**Check:** 8 `.webp` files. Reload the page: Mini Me, SPHEREx, MiniLocker and Immersive have their film covers. ToolForge keeps a plain drawn cover, because the reel has no painter for it.
+**Check:** 8 `.webp` files. Reload the page: MiniMe, SPHEREx, MiniLocker and Immersive have their film covers. ToolForge keeps a plain drawn cover, because the reel has no painter for it.
 
 The covers read `src/data/site-snapshot.json`. If a title or summary changed on the website, run `npm run sync` first.
 
@@ -156,8 +156,8 @@ figures: [{ src: "assets/books/shots/minilocker/session.webp", alt: "What the pi
 
 ## Look at these before you say yes
 
-- **Mini Me captions** are the drafts from `src/config/bookText.ts`. Confirm each screenshot shows a feature that is really available.
-- **Mini Me cover image and film poster** are replaced by screenshots, following your reel's rule about the `minime.app` address.
+- **MiniMe captions** are the drafts from `src/config/bookText.ts`. Confirm each screenshot shows a feature that is really available.
+- **MiniMe cover image and film poster** are replaced by screenshots, following your reel's rule about the `minime.app` address.
 - **MiniLocker** has no screenshots in the reel repo, so it has only its cover image and film.
 - **Page turns** are flat sheets. They do not curl like the pages in your film.
 - **Test on your devices.** I tested in Chromium at desktop and phone sizes, not in Safari or on a real phone. YouTube was blocked in my tests, so press play and watch one film through.

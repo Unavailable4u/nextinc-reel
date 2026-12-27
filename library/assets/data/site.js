@@ -53,7 +53,7 @@ NEXT.site = {
   /* Honest facts only. Update a number when it changes. */
   stats: [
     { n: 2,  label: "Operating hubs",   tag: "USA · Bangladesh" },
-    { n: 3,  label: "Founders",         tag: "CEO · CTO · COO" },
+    { n: 2,  label: "Founders",         tag: "CEO · CTO" },
     { n: 4,  label: "Disciplines",      tag: "Web · AI · SaaS · R&D" },
     { n: 2,  label: "Completed projects", tag: "SPHEREx · MiniLocker" }
   ],

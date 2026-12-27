@@ -256,7 +256,7 @@ test("covers: every surface has the size its pixels per cm and the book's geomet
   }
 });
 
-test("covers: three books are complete, and Mini Me says in a note that its mark file is missing (it never redraws it)", () => {
+test("covers: three books are complete, and MiniMe says in a note that its mark file is missing (it never redraws it)", () => {
   for (const id of ["spherex-blink", "minilocker", "next-inc-immersive"] as const) eq(plan(id).notes.length, 0, `${id}: ${plan(id).notes.join("; ")}`);
   eq(plan("mini-me").notes.length, 0);
   const missing = plan("mini-me", null);
@@ -267,7 +267,7 @@ test("covers: three books are complete, and Mini Me says in a note that its mark
   eq(withMark.length - without.length, 1);
 });
 
-test("covers: Mini Me's mark is 3.4 cm wide, 3.2 cm from the top, centred, and in the book's primary foil", () => {
+test("covers: MiniMe's mark is 3.4 cm wide, 3.2 cm from the top, centred, and in the book's primary foil", () => {
   const front = plan("mini-me").surfaces.front;
   const mark = front.ops.find((o) => o.kind === "shape" && o.layer === "foil")!;
   if (mark.kind !== "shape") throw new Error("a shape");
@@ -325,7 +325,7 @@ test("covers: the guide's placements hold (title at 40 and 66 percent, tops at 6
     truthy(title.length >= 1, `${id}: a bold title`);
     near(title[0].size, pt(COVER.front.titlePt, ppc), 1e-6, `${id}: 40 pt`);
     const authors = texts(f).filter((o) => o.glyphs && getAuthors().some((a) => o.text === a.name.toUpperCase()));
-    eq(authors.length, 3, `${id}: three names, one line`);
+    eq(authors.length, getAuthors().length, `${id}: every name, one line`);
     eq(new Set(authors.map((o) => o.y)).size, 1, `${id}: on one baseline`);
     near(authors[0].y, f.height - COVER.front.authors.baselineFromBottomCm * ppc, 1e-6);
     const line = texts(f).find((o) => BOOK_TEXT[id].coverLine && o.text.toLowerCase() === BOOK_TEXT[id].coverLine!.toLowerCase())!;

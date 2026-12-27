@@ -22,7 +22,7 @@ You change inputs, never pixels.
 | A project's text changed on the site | `npm run sync`, review the diff of `site-snapshot.json`, `npm run audit` | shots that show that book |
 | A new screenshot or a better one | replace the file in `public/screens/<book>/`, keep the filename or update `content/books.md` | the gallery shot of that book |
 | A new film for a project | it appears in `films.js`; sync; the P-FILM page picks it up | the film shot of that book |
-| A project's status changed (for example Mini Me goes live) | change it **on the website first**, sync; the label and colophon follow | S23 and the colophon shot |
+| A project's status changed (for example MiniMe goes live) | change it **on the website first**, sync; the label and colophon follow | S23 and the colophon shot |
 | A team member added or removed | change `team.js`, sync | every cover shot (names on covers), all four books |
 | Typo on a cover | fix the source field or `content/books.md`, rebuild | that book's cover shots |
 | A lighting or camera tweak | edit `config/lights.ts` or `config/camera.ts`, `npm run motion` | the affected shots |

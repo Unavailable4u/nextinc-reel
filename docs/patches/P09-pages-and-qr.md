@@ -16,7 +16,7 @@ GOAL: every page type painted as a pure function of data into a 2048 x 3072 canv
 CREATE / CHANGE:
 - `src/paint/pages/*.ts`: P-END, P-HALF, P-BLANK, P-TITLE, P-COLO, P-ABST, P-FIG, P-GAL, P-FILM, P-LINK, P-BACK per guide 04; layout grid from guide 04 section 4; mounted-print look for screenshots; the film page never plays (a poster, a play mark, the duration, the "Interactive edition" tag)
 - `src/paint/qr.ts` (a QR library; level M; 4-module quiet zone; drawn as vector squares on the canvas), `scripts/check-qr.mjs` and `npm run qr:check` (renders the QR spreads, decodes them from the PNG with a decoder library and compares with `getQrTargets`)
-- `src/config/pageSpecs.ts`: the page list for each book (Mini Me full sequence, MiniLocker short sequence, SPHEREx and Immersive for the riser only)
+- `src/config/pageSpecs.ts`: the page list for each book (MiniMe full sequence, MiniLocker short sequence, SPHEREx and Immersive for the riser only)
 - `src/paint/spread.ts`: `paintSpread(bookId, leftIndex)`; a texture cache with disposal by act
 - `src/dev/DevPages.tsx`: one of every page type per book with a margin overlay, and a toggle for "readable only" strings (checks the 8-word and contrast rules)
 

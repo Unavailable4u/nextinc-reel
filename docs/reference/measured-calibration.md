@@ -38,7 +38,7 @@ A pinhole camera, looking level, principal point at (544.7, 395.6), focal length
 
 ## 4. Things the build found in the guides (not errors in your files, but you will hit them)
 
-1. **The Mini Me film poster shows `minime.app`.** Guide 07 warns about `cover.webp`; the film poster `films/mini-me-chat-film.webp`, which S12 uses, carries the same "Try MiniMe" button and address. `npm run sync -- --copy-media` does not copy either. See D-20.
+1. **The MiniMe film poster shows `minime.app`.** Guide 07 warns about `cover.webp`; the film poster `films/mini-me-chat-film.webp`, which S12 uses, carries the same "Try MiniMe" button and address. `npm run sync -- --copy-media` does not copy either. See D-20.
 2. **`src/lib/fonts.ts` was pasted by Patch 08 but created by no patch.** Patch 00 now creates it. Patch 08's `typography.ts` should import it.
 3. **Patch 01 said media goes to `public/site/`, Patch 08 expects fonts in `public/fonts/`.** Images go to `public/site/`, fonts to `public/fonts/`.
 4. **Riser labels:** guides 01 (S23) and 04 show `MiniMe` / `SPHEREx`; `content/books.md` says the data's title. The selectors follow `content/books.md`. See D-23.

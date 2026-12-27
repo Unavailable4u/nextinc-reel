@@ -46,7 +46,7 @@ Review each still at 100% and at thumbnail size. Ask someone who has not seen th
 - [ ] The first frame is the original photograph (plus grain and vignette only).
 - [ ] No text on any page or label that is not in the snapshot or `content/books.md` wording.
 - [ ] No `minime.app`, no invented URL, no third-party logo.
-- [ ] Mini Me is labelled with the status the data states (currently coming soon).
+- [ ] MiniMe is labelled with the status the data states (currently coming soon).
 - [ ] The riser labels are correct and in site order.
 - [ ] Every QR decodes to the expected target.
 - [ ] No frame shows a plate edge, a seam, a hole under a page, or a book intersecting another.

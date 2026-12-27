@@ -46,7 +46,7 @@ export const HERO = {
     { frame: 3182, deg: -8 },
     { frame: 3298, deg: 8 },
     { frame: 3356, deg: 0 },
-    // the book is turned towards the camera for the middle spreads while the riffle fans (3510-3570), as Mini Me's was in S10, and held
+    // the book is turned towards the camera for the middle spreads while the riffle fans (3510-3570), as MiniMe's was in S10, and held
     // there through the QR hold (the film spread lies square-on, `tests/acts6.test.ts`); it goes back to the reading pose over the last 24
     // frames before the carry (3816-3840), the same frames the page-back sheet takes to cross, so the set-down starts from `readingPose()`
     { frame: 3510, deg: 0 },

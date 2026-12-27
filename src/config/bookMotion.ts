@@ -123,7 +123,7 @@ export const MOTION = {
     lowerEase: "arrive" as EaseName,
     /**
      * the book touches down at this fraction of the speed of its mean descent; the rest of it is the rebound. 0.5 until Patch 17, which
-     * lowered it to 0.35: Mini Me's carry has to be 60 frames (the touch is on beat 98, frame 2940), and at 0.5 a 60-frame carry touches the
+     * lowered it to 0.35: MiniMe's carry has to be 60 frames (the touch is on beat 98, frame 2940), and at 0.5 a 60-frame carry touches the
      * desk at 10.7 cm/s, where the 89 frames of the book's own weight touched at 6.7. At 0.35 it is 7.5 cm/s (D-77).
      */
     landSlope: 0.35,

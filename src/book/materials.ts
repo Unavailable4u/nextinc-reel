@@ -6,7 +6,7 @@
 //   foilMaterial(tokens)    stamped foil: metal, reflects the plate probe, so it flares when the angle is right
 //   paperMaterial()         the sheets and the endpapers: warm white, rough, a faint grain
 //   edgeMaterial()          the page block's fore-edge, head and tail: fine lines of sheets, yellowing at the corners
-//   stainedEdge(color)      the same, dyed (Mini Me's rose-red top edge)
+//   stainedEdge(color)      the same, dyed (MiniMe's rose-red top edge)
 //
 // WITHOUT TEXTURES every function still returns a correct material (the scalar values, no maps): the tests use that, and so does
 // `<Book textured={false}>`, the plain look for comparing a benchmark.

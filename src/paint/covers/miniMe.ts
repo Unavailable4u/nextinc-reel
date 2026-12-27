@@ -1,4 +1,4 @@
-// VOL. I, MINI ME (Patch 08, guide 04 section 3). Near-black cloth. The traced Mini Me mark at the top in rose-red foil, the title
+// VOL. I, MINIME (Patch 08, guide 04 section 3). Near-black cloth. The traced MiniMe mark at the top in rose-red foil, the title
 // `MiniMe` in off-white foil at 40 percent of the height, the tag line in italic print, the authors at the foot. On the spine: the
 // mark at the head, the title top to bottom, the crimson x at the foot.
 //

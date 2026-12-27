@@ -7,7 +7,7 @@
   var projects = NEXT.projects || [], current = 0;
 
   var reader = NEXT.bookReader(root.querySelector("[data-reader]"), {
-    vh: 0.46,
+    vh: 0.68,
     onEnd: function () { choose((current + 1) % projects.length); reader.play(); }
   });
 

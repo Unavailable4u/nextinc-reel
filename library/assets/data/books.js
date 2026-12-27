@@ -27,7 +27,11 @@ window.NEXT = window.NEXT || {};
     },
     "spherex-blink": { painted: true, spine: { cloth: "#24307A", ink: "#E8B04A", thick: 86 } },
     "minilocker": { painted: true, spine: { cloth: "#DABD9B", ink: "#16120E", thick: 92 } },
-    "toolforge": { spine: { cloth: "#C58A1E", ink: "#16120E", thick: 70 } },
+    "toolforge": {
+      spine: { cloth: "#C58A1E", ink: "#16120E", thick: 78 },
+      emblem: "assets/books/shots/toolforge/logo.svg",
+      line: "Agents that build their own tools."
+    },
     "next-inc-immersive": {
       painted: true,
       spine: { cloth: "#7D0A1D", ink: "#F5F0E6", thick: 80 },

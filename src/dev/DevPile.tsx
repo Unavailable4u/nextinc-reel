@@ -31,7 +31,7 @@ const VIEW_NAMES = ["pile (S02)", "hero (S05)", "wide (S01)", "left of the desk"
 
 /** Sliders in the Studio's right-hand panel. */
 export const devPileSchema = z.object({
-  /** THE SCRUBBER: the film's frame. The pile is whole until 960; Mini Me lifts at 960 and is set down at 2880; MiniLocker lifts at 3000 and is set down at 3840 */
+  /** THE SCRUBBER: the film's frame. The pile is whole until 960; MiniMe lifts at 960 and is set down at 2880; MiniLocker lifts at 3000 and is set down at 3840 */
   frame: z.number().int().min(0).max(TOTAL - 1),
   view: z.enum(VIEW_NAMES),
   M: z.number().min(1.25).max(8).step(0.01),

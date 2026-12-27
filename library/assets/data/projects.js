@@ -34,9 +34,9 @@
    ========================================================================== */
 window.NEXT = window.NEXT || {};
 NEXT.projects = [
-  { slug: "mini-me", title: "Mini Me", year: 2026, category: "ai", status: "coming-soon", featured: true,
+  { slug: "mini-me", title: "MiniMe", year: 2026, category: "ai", status: "coming-soon", featured: true,
     summary: "A personal AI workspace where specialised agents work on the task you describe.",
-    abstract: "Mini Me is a personal, workspace-centred AI environment built around chat. You describe a task, and specialised agents for research, writing, review and testing work on it inside a workspace that keeps your context, sources and notes. It is our flagship product.",
+    abstract: "MiniMe is a personal, workspace-centred AI environment built around chat. You describe a task, and specialised agents for research, writing, review and testing work on it inside a workspace that keeps your context, sources and notes. It is our flagship product.",
     role: "Flagship product — concept, design, engineering", tags: ["multi-agent", "LLM", "engineering"],
     cover: "assets/img/projects/mini-me/cover.webp",
     palette: "ink", motif: "nodes",

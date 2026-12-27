@@ -284,7 +284,7 @@ test("g1: a book's cover angle follows the script and the weight of that book", 
   const open = ml.cover.find((e) => e.kind === "open")!;
   const heavy = BOOKS["mini-me"].weightG;
   const light = BOOKS.minilocker.weightG;
-  truthy(heavy >= light, "Mini Me is the heavier book");
+  truthy(heavy >= light, "MiniMe is the heavier book");
   // before its opening a cover is shut; after the swing it is near the open angle
   near(coverAngleAt(open.start - 1, ml.cover), 0, 1e-12);
   const during = getBookState("minilocker", open.start + 60)!;

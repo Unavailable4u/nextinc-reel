@@ -367,7 +367,7 @@ const MIDDLE: readonly CameraKeyframe[] = [
 ];
 
 /**
- * Where the camera is once Mini Me has been set down and the camera has come back to the pile, on frame 3000 (the first frame of S16,
+ * Where the camera is once MiniMe has been set down and the camera has come back to the pile, on frame 3000 (the first frame of S16,
  * which starts from it; Patch 17): the pile hold's own view (the last key of S03: M 4.63, the window the lift started from) with the lens
  * of guide 05 section 4 for S15 (focus 40, f/2.8). MiniLocker is the top book of the pile again, so the next lift is the lift of S04 over a
  * pile of two. The table's "M falls from 6.51 to 4.63" is this move: it starts from `VIEW_LINKS` (6.52).
@@ -398,7 +398,7 @@ const CLOSING: readonly CameraKeyframe[] = [
 
 // ---------- Act 6: the second book (Patch 18), S16-S21, frames 3000-3959 ----------
 //
-// The same camera grammar as Mini Me's, with the views of Patches 15 to 17 reused (the held book is in the same place, so the same windows frame it), and
+// The same camera grammar as MiniMe's, with the views of Patches 15 to 17 reused (the held book is in the same place, so the same windows frame it), and
 // faster where the book is: the guide's "30 percent faster" is the book's moves (`BOOK_SCRIPT.minilocker`); the camera has its own limits (guide 05, section 6).
 //
 //   S16 3000-3119  the lift of S04 over a pile of two: one `signature` ease from the pile view (`VIEW_SET`, M 4.63, focus 40) to `HERO_STATES.lift`

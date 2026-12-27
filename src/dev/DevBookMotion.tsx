@@ -39,7 +39,7 @@ const VIEW_NAMES = ["pile (S02)", "hero (S05)", "wide (S01)", "set-down (S15)", 
 export const devBookMotionSchema = z.object({
   /** the book the panel follows and whose pages are painted */
   id: z.enum(SCRIPTED),
-  /** THE SCRUBBER: the film's frame. Mini Me lifts at 960 and is set down at 2880; MiniLocker lifts at 3000 and is set down at 3840 */
+  /** THE SCRUBBER: the film's frame. MiniMe lifts at 960 and is set down at 2880; MiniLocker lifts at 3000 and is set down at 3840 */
   frame: z.number().int().min(0).max(TOTAL - 1),
   /** the film's own camera window of the plate, or `custom` for the M, cx and cy below */
   view: z.enum(VIEW_NAMES),
@@ -131,7 +131,7 @@ function overlapCm(a: { id: BookId; pose: BookPose }, b: { id: BookId; pose: Boo
  * and closing, the page turns in the air, the carry and the set-down. The panel names the move under way and prints the numbers the
  * rigs produce; `turnedOverride` holds any spread open for the stills of Gate G1. Tune `src/config/bookMotion.ts` by looking here.
  *
- * Mini Me: lift 960, open 1440, turns 1560 and 1680, close 2808, set down 2880. MiniLocker: lift 3000, open 3360, close 3828, set down 3840.
+ * MiniMe: lift 960, open 1440, turns 1560 and 1680, close 2808, set down 2880. MiniLocker: lift 3000, open 3360, close 3828, set down 3840.
  */
 export const DevBookMotion: React.FC<DevBookMotionProps> = (p) => {
   // a render hold for a machine without a GPU: the first draw of several books (their shaders compile) can take seconds, and a still taken

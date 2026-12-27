@@ -290,16 +290,16 @@ test("patch 15: the cues of S05-S09 follow the audio cue sheet, are named, on be
 
 // ---------- the texture lifecycle ----------
 
-test("patch 15: Mini Me's pages are alive from frame 1440 (Act 3) and not before; one book's pages at a time, under the budget", () => {
+test("patch 15: MiniMe's pages are alive from frame 1440 (Act 3) and not before; one book's pages at a time, under the budget", () => {
   eq(actAt(1439), 2);
   eq(actAt(1440), 3);
   eq(booksAliveInAct(2).length, 0, "Acts 0 to 2 load nothing");
   eq(booksAliveInAct(3)[0], "mini-me");
   eq(booksAliveInAct(4)[0], "mini-me");
   eq(booksAliveInAct(5)[0], "mini-me");
-  eq(booksAliveInAct(6)[0], "minilocker", "Act 6 swaps the book: Mini Me's pages are freed");
+  eq(booksAliveInAct(6)[0], "minilocker", "Act 6 swaps the book: MiniMe's pages are freed");
   for (const a of Object.keys(BOOKS_OPEN_IN_ACT)) eq(BOOKS_OPEN_IN_ACT[Number(a)].length, 1, `act ${a}`);
-  truthy(bookPageBytes("mini-me") <= PAGE.textureBudgetBytes, "Mini Me's pages fit the budget");
+  truthy(bookPageBytes("mini-me") <= PAGE.textureBudgetBytes, "MiniMe's pages fit the budget");
 });
 
 test("patch 15: the pages hook loads by act, holds the render, frees the textures and drops the canvases; the film's set uses it", () => {

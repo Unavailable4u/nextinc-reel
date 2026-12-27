@@ -37,7 +37,7 @@ const MINI = BOOKS["mini-me"];
 const TURNS = BOOK_SCRIPT["mini-me"]!.turns;
 const RIFFLE = TURNS.find((t) => t.riffle)!;
 
-/** The open book of Mini Me through the film's camera (without the operator) at a frame: the spread's box on screen, the right page's angle to the camera, pixels per cm on the page. */
+/** The open book of MiniMe through the film's camera (without the operator) at a frame: the spread's box on screen, the right page's angle to the camera, pixels per cm on the page. */
 function measure(frame: number): { x0: number; x1: number; y0: number; y1: number; angleDeg: number; pxPerCm: number } {
   const W = MINI.trimW;
   const H = MINI.trimH;
@@ -142,7 +142,7 @@ test("patch 16: which page is on which face, frame by frame: gallery, film, link
   eq(types(10, 11), "P-COLO,P-LINK");
   eq(spreadAt("mini-me", 10).left?.web, true, "the left page of the links spread is the 'Read on the web' column");
   eq(actAt(2100), 4);
-  eq(booksAliveInAct(4).join(","), "mini-me", "Mini Me's pages are alive through Act 4");
+  eq(booksAliveInAct(4).join(","), "mini-me", "MiniMe's pages are alive through Act 4");
   eq(JSON.stringify(stacksAt(2100, TURNS)), JSON.stringify({ left: 3, airborne: false }), "the riffle counts as one leaf of the page list");
 });
 
@@ -453,7 +453,7 @@ test("patch 16: the cues are on the shots' own frames, in order, and the turns' 
   // book's close (3816, 3846, 3898, see tests/acts6.test.ts)
   const OFF_BEAT = [2938, 3816, 3846, 3898];
   for (const c of FILM_CUES.filter((c) => !OFF_BEAT.includes(c.frame))) eq(c.frame % BEAT, 0, `cue ${c.name} on ${c.frame} is on a beat`);
-  truthy(FILM_CUES.filter((c) => c.name === "page-turn" && c.frame < 3000).every((c) => TURNS.some((t) => t.start === c.frame && !t.riffle) || c.frame === 1560 || c.frame === 1680), "every page-turn cue of Mini Me is a turn of the script");
+  truthy(FILM_CUES.filter((c) => c.name === "page-turn" && c.frame < 3000).every((c) => TURNS.some((t) => t.start === c.frame && !t.riffle) || c.frame === 1560 || c.frame === 1680), "every page-turn cue of MiniMe is a turn of the script");
   eq(RIFFLE.start, 1920, "the flutter starts with the riffle");
 });
 

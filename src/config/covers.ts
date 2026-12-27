@@ -200,7 +200,7 @@ export const COVER_ART = {
 
 /** The pictures of a cover are painted from these; the dial and the Mark are in `src/paint/covers/brand.ts` (exact, never redrawn). */
 export const COVER_FILES = {
-  /** the traced Mini Me mark, saved by hand (guide, Patch 08 "Before you start") */
+  /** the traced MiniMe mark, saved by hand (guide, Patch 08 "Before you start") */
   miniMeMark: "brand/mini-me-mark.svg",
   /** the site's x (copied by `npm run sync -- --copy-media`) */
   glyphX: "site/brand/glyph-x.json",

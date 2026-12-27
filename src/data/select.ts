@@ -2,7 +2,7 @@
 //   - A missing REQUIRED value throws Error("missing data: projects.minilocker.films[0].duration") naming its path.
 //   - No fallbacks, no defaults. Fields the website's data genuinely omits for a project (brief, approach, outcome, links,
 //     gallery) are optional in the types and the caller must handle their absence explicitly.
-//   - Never invents a link: QR targets are only the links that exist (guide 07, section 3). Mini Me has no product URL (D-17).
+//   - Never invents a link: QR targets are only the links that exist (guide 07, section 3). MiniMe has no product URL (D-17).
 //
 // `makeSelectors(snapshot)` builds the selectors for any snapshot (the tests feed it broken copies); the named exports are bound
 // to the committed snapshot.
@@ -200,7 +200,7 @@ export function makeSelectors(snap: Snapshot) {
    * QR 1 and QR 2 for a book (guide 07, section 3): only links that EXIST, never invented.
    *   QR 1 = the primary place to go: the live app, else the repository, else the case-study page.
    *   QR 2 = the next of: repository, film, case-study page.
-   * This reproduces the guide's table: Mini Me (no live, no repo) = case study + film; SPHEREx and Immersive = live + repo;
+   * This reproduces the guide's table: MiniMe (no live, no repo) = case study + film; SPHEREx and Immersive = live + repo;
    * MiniLocker (no live URL) = repo + film.
    */
   function getQrTargets(slug: string): QrTarget[] {

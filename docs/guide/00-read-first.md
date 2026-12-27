@@ -16,9 +16,9 @@ What is different here: that film was a 2D interface seen through a virtual came
 **`nextinc`** (your website). Static HTML/CSS/JS, no build step. What matters for the film:
 
 - The home page already has an empty, hidden **Fig. 1** for a company reel, filled automatically when `assets/data/films.js` contains a film with id `next-inc-reel` and a poster (1600x900 WebP, at most 100 KB, saved as `assets/img/films/next-inc-reel.webp`). The ledger entry `ledger/S10-home-reel-previews-slideshow.md` has the paste-ready entry. It suggests a duration of `1:30`, which is exactly what this film targets.
-- The four projects, in site order: **Mini Me**, **SPHEREx Blink Comparator**, **MiniLocker**, **Next Inc. Immersive** (`assets/data/projects.js`). The team, in site order: **Arib Labib**, **Shuaib Islam**, **Shaikh Muhammad** (`assets/data/team.js`). Films, with YouTube ids, in `assets/data/films.js`.
+- The four projects, in site order: **MiniMe**, **SPHEREx Blink Comparator**, **MiniLocker**, **Next Inc. Immersive** (`assets/data/projects.js`). The team, in site order: **Shuaib Islam**, **Shaikh Muhammad** (`assets/data/team.js`). Films, with YouTube ids, in `assets/data/films.js`.
 - The site's look is a research paper: CMU Serif, paper `#F5F0E6`, ink `#16120E`, one crimson `#C0102C`, "Abstract.", "Fig. 1.", "Algorithm 1". The books in this film use that voice.
-- The site has **honesty rules** (the website repo's `docs/projects/BRIEFS.md`): no invented numbers, no "Planned" features shown as shipped, no invented product URLs, and a "Do not publish" list taken from the Mini Me book repo. They apply to the film too. See guide 07.
+- The site has **honesty rules** (the website repo's `docs/projects/BRIEFS.md`): no invented numbers, no "Planned" features shown as shipped, no invented product URLs, and a "Do not publish" list taken from the MiniMe book repo. They apply to the film too. See guide 07.
 - The site repo's `AGENTS.md` forbids tool/model names and attribution trailers in commits and docs. This repo copies that rule (`AGENTS.md`).
 
 ## Decisions already made (change any in `docs/DECISIONS.md`)
@@ -32,7 +32,7 @@ What is different here: that film was a 2D interface seen through a virtual came
 | D-05 | Plate resolution | The 1536 x 864 plate as supplied; defocus rule beyond M = 2.6 (see guide 02) |
 | D-06 | Hands | None. The pick-up is implied by the camera operator model |
 | D-07 | "The desk on the right" | The **right end of the same desk**, with a small two-tier riser holding all four books |
-| D-08 | Book titles | `MiniMe` (brand spelling) on the cover; the data says `Mini Me` |
+| D-08 | Book titles | `MiniMe`, one word, on the cover and in the data |
 | D-09 | Second book | MiniLocker (it has real screenshots and a film) |
 | D-10 | Ending | The room dims, the Next Inc. wordmark draws in, tagline, fade |
 | D-11 | Hosting | YouTube (unlisted), poster hosted on the site |
@@ -50,7 +50,7 @@ What is different here: that film was a 2D interface seen through a virtual came
 
 | Item | Needed by | Spec |
 |---|---|---|
-| Real Mini Me app screenshots (3-6) | Patch 09 | `public/screens/mini-me/NN-name.png`, 1920x1080 or larger, only features marked Available |
+| Real MiniMe app screenshots (3-6) | Patch 09 | `public/screens/mini-me/NN-name.png`, 1920x1080 or larger, only features marked Available |
 | Next Inc. Immersive screenshots (2-3) | Patch 09 | `public/screens/next-inc-immersive/` |
 | MiniLocker screenshots | Patch 09 | Reuse `minilocker-film/public/deck/*.png` (five 1920x1080 images exist) |
 | SPHEREx screenshots | Patch 09 | Two figures already in the site repo; add one app screenshot |

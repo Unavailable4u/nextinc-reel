@@ -9,7 +9,7 @@ Edit this file, then re-render the shots that show the book (`docs/ops/RUNBOOK.m
 
 ---
 
-## Vol. I - Mini Me
+## Vol. I - MiniMe
 
 | Field | Value |
 |---|---|
@@ -72,7 +72,7 @@ Edit this file, then re-render the shots that show the book (`docs/ops/RUNBOOK.m
 
 ## Riser labels (S23)
 
-Order: Vol. I Mini Me, Vol. II SPHEREx, Vol. III MiniLocker, Vol. IV Immersive. Text from data: `title`, `year`, `status`. Volume numerals are a design choice (D-19).
+Order: Vol. I MiniMe, Vol. II SPHEREx, Vol. III MiniLocker, Vol. IV Immersive. Text from data: `title`, `year`, `status`. Volume numerals are a design choice (D-19).
 
 ## Wordmark (S24)
 

@@ -13,7 +13,7 @@ PATCH 15 - Shots S05-S09: cover hero, open, first pages.
 GOAL: MiniMe in full view, the cover opening, the half-title, title page, abstract and figure, with a reading camera.
 
 CREATE / CHANGE:
-- `src/shots/S05.tsx` ... `S09.tsx`: slow yaw orbit +-8 degrees with the specular sweep on beat 3 of bar 10 (frame 1260), cover open (spring), turn 1 (frames 1560-1613), turn 2 (1680-1733), the reading tilt and drift; spreads per guide 04 section 5; texture load/dispose for Mini Me pages
+- `src/shots/S05.tsx` ... `S09.tsx`: slow yaw orbit +-8 degrees with the specular sweep on beat 3 of bar 10 (frame 1260), cover open (spring), turn 1 (frames 1560-1613), turn 2 (1680-1733), the reading tilt and drift; spreads per guide 04 section 5; texture load/dispose for MiniMe pages
 - must-read strings: the title, the authors, `Abstract.`, the figure caption: each on screen at least 120 frames with no roll
 
 RULES THAT MATTER HERE:

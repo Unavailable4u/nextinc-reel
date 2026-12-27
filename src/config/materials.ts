@@ -90,7 +90,7 @@ export const CLOTH_VARIANTS: Record<BookId, ClothVariant> = {
 /**
  * The site's palette tokens, as the endpaper patterns need them. `projects.js` names a palette by its token (`ink`, `indigo`,
  * `forest`, `crimson`); the website's `art.js` holds the hex values, which this repository does not have. `indigo` and `crimson` are
- * the values guide 04 quotes, `ink` is the Mini Me cloth. `forest` is a guess. Patch 08 samples the real ones (guide 04 section 3).
+ * the values guide 04 quotes, `ink` is the MiniMe cloth. `forest` is a guess. Patch 08 samples the real ones (guide 04 section 3).
  */
 export const PALETTE_TOKENS: Readonly<Record<string, string>> = {
   ink: "#0D0D0D",

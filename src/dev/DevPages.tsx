@@ -18,7 +18,7 @@ export const devPagesSchema = z.object({
   /** spread: the two pages that face each other at `spread`; sheet: every page of the book; types: one of every page type the book uses; page: one page, as tall as the picture (`npm run qr:check` looks at these) */
   view: z.enum(VIEWS),
   id: z.enum(BOOK_IDS),
-  /** the spread: 0 is the endpaper and the half-title (S06 for Mini Me) */
+  /** the spread: 0 is the endpaper and the half-title (S06 for MiniMe) */
   spread: z.number().int().min(0).max(8),
   /** the page view: the index of the page */
   page: z.number().int().min(0).max(16),

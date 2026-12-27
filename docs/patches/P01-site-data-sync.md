@@ -21,13 +21,13 @@ CREATE / CHANGE:
 
 RULES THAT MATTER HERE:
 - Truth rule: this is the only place facts enter the film.
-- Never invent a link; Mini Me has no product URL (D-17).
+- Never invent a link; MiniMe has no product URL (D-17).
 - The snapshot is committed to git; `meta` makes each render traceable.
 
 CHECK:
 - `npm run sync` writes the snapshot; `git diff` shows it
 - `npm run sync -- --check` exits 0, then exits 1 after you edit a title in the website copy
-- `node scripts/test-select.mjs` prints Mini Me, SPHEREx, MiniLocker, Immersive in that order with the QR targets from guide 07
+- `node scripts/test-select.mjs` prints MiniMe, SPHEREx, MiniLocker, Immersive in that order with the QR targets from guide 07
 - delete one field in a copy of the snapshot: the selector error names the path
 - `npx tsc --noEmit`
 ```

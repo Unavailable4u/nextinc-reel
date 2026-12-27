@@ -16,10 +16,16 @@
 .bk-page ul{margin:0 0 .8em;padding-left:1.2em}
 .bk-page a{color:var(--bk-red)}
 .bk-small{font-size:.85em;font-style:italic}
-.bk-folio{position:absolute;left:40px;right:40px;bottom:20px;display:flex;justify-content:space-between;font-size:.75em;font-style:italic}
-.bk-title{text-align:center;padding-top:80px}
+.bk-folio{position:absolute;left:30px;right:30px;bottom:11px;display:flex;justify-content:space-between;font-size:.75em;font-style:italic}
+.bk-frame{position:absolute;left:0;top:0;width:440px;height:660px;pointer-events:none;overflow:visible}
+.bk-page h3::after{content:"";display:block;width:34px;height:2px;margin-top:7px;background:var(--bk-red)}
+.bk-ornament{display:block;width:120px;height:12px;margin:0 auto;color:var(--bk-red)}
+.bk-page--blank .bk-ornament{position:absolute;left:160px;top:324px}
+.bk-title{text-align:center;padding-top:64px}
 .bk-title h2{margin-bottom:24px}
-.bk-title p{margin-bottom:56px}
+.bk-title p{margin-bottom:44px}
+.bk-title p:first-of-type{margin-bottom:22px}
+.bk-title .bk-ornament{margin-bottom:28px}
 .bk-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 1em;padding:12px 0;border-block:1px solid var(--bk-rule)}
 .bk-facts dt{font-style:italic}
 .bk-facts dd{margin:0}
@@ -34,120 +40,228 @@
 .bk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;
   font:700 16px var(--bk-serif);color:#fff;background:var(--bk-red);border:0;border-radius:2px;padding:12px 20px}
 .bk-cover{position:absolute;inset:0;background:var(--cloth);color:var(--foil)}
-.bk-cover__text{position:absolute;inset:40px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid var(--foil);padding:24px}
+.bk-cover__text{position:absolute;inset:40px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px}
 .bk-cover .bk-cover__text h2{color:var(--foil)}
-.bk-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk-cover .bk-cover__art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk-cover .bk-frame{color:var(--foil);opacity:.62}
+
+/* ---- the written books: type set by flow.js, which measures with these same rules ---- */
+.bk-setter{position:absolute;left:-10000px;top:0;visibility:hidden}
+.bk-text{font-size:15.5px;line-height:1.48;inset:42px 40px 48px}
+.bk-text>:first-child{margin-top:0}
+.bk-text>:last-child{margin-bottom:0}
+.bk-text p{margin:0 0 .7em;text-align:justify;hyphens:auto}
+.bk-text p.is-cut{text-align-last:justify}
+.bk-text b{color:var(--bk-ink)}
+.bk-text code{font:.88em "CMU Typewriter Text",ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.bk-text ul,.bk-text ol{margin:0 0 .8em;padding-left:1.35em}
+.bk-text li{margin:0 0 .3em}
+.bk-text li::marker{color:var(--bk-red)}
+.bk-text h4{margin:1.1em 0 .45em;font-size:1.08em;line-height:1.3}
+.bk-text .bk-first::first-letter{float:left;margin:.06em .1em 0 0;font-size:3.1em;line-height:.86;font-weight:700;color:var(--bk-red)}
+
+/* the head of a chapter; one that starts part of the way down a page is parted from the text above */
+.bk-chapter{display:flow-root;text-align:center;padding:30px 0 22px}
+.bk-chapter span{display:block;font-size:.78em;letter-spacing:.2em;text-transform:uppercase;color:var(--bk-red)}
+.bk-page .bk-chapter h3{margin:8px 0 0;font-size:1.6em;line-height:1.18}
+.bk-page .bk-chapter h3::after{margin:12px auto 0;width:46px}
+.bk-chapter.is-run-on{padding-top:26px;margin-top:14px;border-top:1px solid var(--bk-rule)}
+
+.bk-text blockquote{display:flow-root;margin:14px 6px 16px;padding:12px 10px;border-block:1px solid var(--bk-red);
+  text-align:center;font-style:italic;font-size:1.13em;line-height:1.42;color:var(--bk-ink)}
+.bk-text .bk-note{font-size:.9em;font-style:italic}
+.bk-text pre{margin:4px 0 14px;padding:10px 12px;border-left:2px solid var(--bk-red);background:#EDE6D6;
+  font:12px/1.55 "CMU Typewriter Text",ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--bk-ink)}
+
+.bk-table{width:100%;margin:4px 0 14px;border-collapse:collapse;font-size:.86em;line-height:1.35;border-block:1.5px solid var(--bk-ink)}
+.bk-table th{text-align:left;font-weight:700;color:var(--bk-ink);border-bottom:1px solid var(--bk-ink);padding:5px 8px 5px 0;vertical-align:bottom}
+.bk-table td{padding:4.5px 8px 4.5px 0;border-bottom:1px solid #DDD3BD;vertical-align:top}
+.bk-table tbody tr:last-child td{border-bottom:0}
+.bk-table tr>:last-child{padding-right:0}
+.bk-table td:first-child{color:var(--bk-ink)}
+.bk-text .bk-table code{overflow-wrap:normal}
+
+.bk-terms{margin:2px 0 12px}
+.bk-terms>div{margin:0 0 .6em;padding-left:12px;border-left:2px solid #D9B7A8}
+.bk-terms dt{font-weight:700;color:var(--bk-ink);line-height:1.35}
+.bk-terms dd{margin:0}
+
+.bk-text ol.bk-steps{list-style:none;padding:0;margin:4px 0 14px;counter-reset:step}
+.bk-steps li{position:relative;padding:0 0 0 34px;margin:0 0 .62em;counter-increment:step;min-height:24px}
+.bk-steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:var(--bk-red);color:#fff;font:700 12px/22px var(--bk-serif);text-align:center}
+.bk-steps li>b{display:block;line-height:1.4}
+.bk-steps li>span{display:block}
+
+.bk-stats{display:flex;gap:12px;margin:8px 0 16px;padding:12px 0;border-block:1px solid var(--bk-rule);text-align:center}
+.bk-stats>div{flex:1 1 0;min-width:0}
+.bk-stats b{display:block;font-size:1.85em;line-height:1.15;color:var(--bk-red)}
+.bk-text .bk-stats b{color:var(--bk-red)}
+.bk-stats span{display:block;font-size:.8em;line-height:1.3;font-style:italic}
+
+/* figures: as wide as the text, and never taller than two thirds of the page */
+.bk-plate{margin:8px 0 14px;text-align:center}
+.bk-plate button{all:unset;display:block;margin:0 auto;cursor:zoom-in;width:min(100%,calc(var(--ratio) * 366px))}
+.bk-plate button:focus-visible{outline:3px solid var(--bk-red)}
+.bk-plate img{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #B9AC90;background:#fff}
+.bk-plate figcaption{margin-top:7px;font-size:.82em;line-height:1.38;font-style:italic;text-align:center}
+.bk-plate figcaption b{font-style:normal}
+.bk-pair{display:flex;gap:12px;align-items:flex-start}
+.bk-pair .bk-plate{flex:1 1 0;min-width:0}
+
+.bk-film{margin:8px 0 12px}
+.bk-film .bk-video{margin:0 0 7px}
+.bk-film .bk-small{text-align:center}
+
+.bk-people{display:flex;gap:16px;margin:6px 0 14px;text-align:center}
+.bk-people>div{flex:1 1 0;min-width:0}
+.bk-people img{display:block;width:108px;height:108px;margin:0 auto 8px;border-radius:50%;object-fit:cover;object-position:50% 20%;
+  border:2px solid var(--bk-red)}
+.bk-text .bk-people p{text-align:center;hyphens:manual;font-size:.86em;line-height:1.4;overflow-wrap:anywhere}
+.bk-linklist{margin:10px 0 4px;padding:10px 0;border-block:1px solid var(--bk-rule)}
+.bk-linklist>div{margin:0 0 6px}
+.bk-linklist>div:last-child{margin:0}
+.bk-linklist dt{font-weight:700;color:var(--bk-ink);line-height:1.3}
+.bk-linklist dd{margin:0;font-size:.9em;overflow-wrap:anywhere}
+.bk-sign{text-align:right!important;font-style:italic}
+
+/* title page, contents, last page */
+.bk-title .bk-imprint{position:absolute;left:0;right:0;bottom:8px;margin:0;font-size:.85em;line-height:1.6}
+.bk-page--title .bk-title{position:relative;height:100%;box-sizing:border-box}
+.bk-page--contents .bk-body h3{text-align:center;margin-top:24px}
+.bk-page--contents .bk-body h3::after{margin-inline:auto}
+.bk-page ol.bk-toc{list-style:none;margin:22px 0 0;padding:0;counter-reset:ch;font-size:.94em;line-height:1.3}
+.bk-toc li{counter-increment:ch}
+.bk-toc a{display:flex;align-items:baseline;gap:8px;padding:6px 0;color:var(--bk-soft);text-decoration:none}
+.bk-toc a::before{content:counter(ch);flex:0 0 18px;text-align:right;color:var(--bk-red);font-weight:700}
+.bk-toc span{flex:0 1 auto}
+.bk-toc a::after{content:"";order:1;flex:1 1 10px;border-bottom:1px dotted #9C8F73}
+.bk-toc b{order:2;font-weight:400;min-width:1.6em;text-align:right}
+.bk-toc a:hover span{color:var(--bk-red)}
+.bk-colophon{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;font-style:italic}
+.bk-colophon .bk-ornament{margin-block:18px}
+
+/* a drawn cover with an emblem */
+.bk-cover__mark{position:static!important;width:112px!important;height:112px!important;margin:0 auto 26px;object-fit:contain!important}
+.bk-cover__by{margin-top:auto!important;font-size:.9em;letter-spacing:.06em}
 
 /* ---- reader ---- */
 .bk-view{position:relative;overflow:hidden;touch-action:pan-y;user-select:none}
 .bk-view:focus-visible,.bk button:focus-visible,.bk a:focus-visible{outline:3px solid var(--bk-red);outline-offset:2px}
 .bk-stage{position:absolute;top:0;height:660px;transform-origin:0 0;perspective:2600px}
-.bk-spread{position:absolute;inset:0;transform-origin:0 0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.bk-spread{position:absolute;inset:0;transform-origin:0 0;transform-style:preserve-3d}
+.bk-reader{--bk-weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
 .bk-slot{position:absolute;top:0;width:440px;height:660px;transform-style:preserve-3d}
 .bk-left{left:0}
 .bk-right{left:440px}
 .bk-slot.is-empty>*{display:none}
 .is-single .bk-left{display:none}
 .is-single .bk-right{left:0}
-.bk-slot i,.bk-leaf i,.bk-blob{font-style:normal}
+.bk-slot i,.bk-leaf i,.bk-blob,.bk-ribbon{font-style:normal;display:block}
 .bk-box{position:absolute;inset:0}
+/* a closed cover lies clearly in front of the layers that give its board a thickness */
+.is-cover>.bk-box{top:-14px;right:-14px;bottom:-14px;transform:translateZ(1px)}
+.bk-reader:not(.is-single) .bk-left.is-cover>.bk-box{left:-14px;right:0}
 .bk-measure{position:absolute;left:0;top:0;width:440px;height:660px;visibility:hidden}
-.bk-measure .bk-page,.bk-reader .bk-face .bk-page,.bk-reader .bk-box .bk-page{text-rendering:geometricPrecision}
+.bk-reader .bk-page{text-rendering:geometricPrecision}
 
-/* paper: the outer corners are eased */
-.bk-reader .bk-right .bk-page,.bk-reader .bk-face .bk-page{border-radius:2px 7px 7px 2px}
-.bk-reader .bk-left .bk-page,.bk-reader .bk-face--back .bk-page,.bk-reader .is-mirror .bk-face .bk-page{border-radius:7px 2px 2px 7px}
-.bk-reader .is-mirror .bk-face--back .bk-page{border-radius:2px 7px 7px 2px}
+/* paper: the corners barely eased, as a trimmed block is */
+.bk-reader .bk-right .bk-page,.bk-reader .bk-face--r .bk-page{border-radius:1px 3px 3px 1px}
+.bk-reader .bk-left .bk-page,.bk-reader .bk-face--l .bk-page{border-radius:3px 1px 1px 3px}
 
-/* a hardcover: rounded corners, the hinge groove beside the spine, a soft sheen on the cloth */
-.bk-reader .bk-page.bk-page--cover{border-radius:5px 16px 16px 5px;background:var(--cloth)}
-.bk-reader .is-end .bk-page--cover,.bk-reader .bk-face--back .bk-page--cover{border-radius:16px 5px 5px 16px}
+/* a hardcover: a board larger than the pages, the hinge groove beside the spine, cloth weave and a soft sheen */
+.bk-reader .bk-page.bk-page--cover{border-radius:2px 5px 5px 2px;background:var(--cloth);transform-origin:0 0}
+.bk-reader .is-cover .bk-page--cover,.bk-reader .is-outside .bk-page--cover{transform:scale(1.031819,1.042425)}
+.bk-reader:not(.is-single) .bk-left.is-cover .bk-page--cover{border-radius:5px 2px 2px 5px}
+.bk-reader:not(.is-single) .bk-face--l .bk-page--cover{border-radius:5px 2px 2px 5px}
 .bk-reader .bk-page--cover::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:
-    linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.20) 9px,rgba(0,0,0,.12) 20px,rgba(0,0,0,.38) 27px,rgba(255,255,255,.16) 33px,transparent 40px),
-    linear-gradient(118deg,rgba(255,255,255,.14),transparent 38%,transparent 66%,rgba(0,0,0,.24));
-  box-shadow:inset 0 2px 1px rgba(255,255,255,.22),inset 0 -3px 3px rgba(0,0,0,.4),inset -3px 0 3px rgba(0,0,0,.28)}
-.bk-reader .is-end .bk-page--cover::after,.bk-reader .bk-face--back .bk-page--cover::after{
-  background:
-    linear-gradient(270deg,rgba(255,255,255,.10),rgba(255,255,255,.20) 9px,rgba(0,0,0,.12) 20px,rgba(0,0,0,.38) 27px,rgba(255,255,255,.16) 33px,transparent 40px),
-    linear-gradient(242deg,rgba(255,255,255,.14),transparent 38%,transparent 66%,rgba(0,0,0,.24));
-  box-shadow:inset 0 2px 1px rgba(255,255,255,.22),inset 0 -3px 3px rgba(0,0,0,.4),inset 3px 0 3px rgba(0,0,0,.28)}
+  background:var(--bk-weave),
+    linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.18) 9px,rgba(0,0,0,.12) 20px,rgba(0,0,0,.36) 27px,rgba(255,255,255,.15) 33px,transparent 39px),
+    linear-gradient(118deg,rgba(255,255,255,.12),transparent 38%,transparent 66%,rgba(0,0,0,.22));
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.2),inset 0 -3px 3px rgba(0,0,0,.4),inset -3px 0 3px rgba(0,0,0,.28)}
+.bk-reader:not(.is-single) .bk-left .bk-page--cover::after,.bk-reader:not(.is-single) .bk-face--l .bk-page--cover::after{
+  background:var(--bk-weave),
+    linear-gradient(270deg,rgba(255,255,255,.08),rgba(255,255,255,.18) 9px,rgba(0,0,0,.12) 20px,rgba(0,0,0,.36) 27px,rgba(255,255,255,.15) 33px,transparent 39px),
+    linear-gradient(242deg,rgba(255,255,255,.12),transparent 38%,transparent 66%,rgba(0,0,0,.22));
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.2),inset 0 -3px 3px rgba(0,0,0,.4),inset 3px 0 3px rgba(0,0,0,.28)}
 
 /* ---- the open book: a board under each side and the edges of the pages on it ---- */
-.bk-case,.bk-stack{position:absolute;pointer-events:none;display:block}
-.bk-case{top:-11px;bottom:-13px;background:linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.28)),var(--cloth);transform:translateZ(-8px);
-  box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 2px rgba(0,0,0,.45)}
-.bk-right .bk-case{left:0;right:-24px;border-radius:0 16px 16px 0}
-.bk-left .bk-case{left:-24px;right:0;border-radius:16px 0 0 16px}
-.bk-stack{top:2px;bottom:-6px;transform:translateZ(-4px);box-shadow:0 1px 3px rgba(0,0,0,.45)}
-.bk-right .bk-stack{left:0;right:calc(var(--stack,8px) * -1);border-radius:0 9px 9px 0;
-  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(90,70,40,.18) 2px 3px),repeating-linear-gradient(90deg,#EFE8D8 0 2px,#C9BB9C 2px 3px)}
-.bk-left .bk-stack{left:calc(var(--stack,8px) * -1);right:0;border-radius:9px 0 0 9px;
-  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(90,70,40,.18) 2px 3px),repeating-linear-gradient(270deg,#EFE8D8 0 2px,#C9BB9C 2px 3px)}
-.is-cover>.bk-case,.is-cover>.bk-stack{display:none}
+.bk-case,.bk-stack{position:absolute;pointer-events:none}
+.bk-case,.bk-face.is-inside{background:var(--bk-weave),linear-gradient(rgba(255,255,255,.08),rgba(0,0,0,.26)),var(--cloth);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 2px rgba(0,0,0,.45)}
+.bk-case{top:-14px;bottom:-14px;transform:translateZ(-14px)}
+.bk-right .bk-case{left:0;right:-14px;border-radius:0 5px 5px 0;box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 2px rgba(0,0,0,.45)}
+.bk-left .bk-case{left:-14px;right:0;border-radius:5px 0 0 5px;box-shadow:0 18px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -3px 2px rgba(0,0,0,.45)}
+.bk-stack{background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 14px,transparent calc(100% - 14px),rgba(0,0,0,.14)),
+  repeating-linear-gradient(90deg,#EFE8D8 0 2px,#D6C9AC 2px 3px);box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 -2px 0 #D6C9AC,inset 0 -3px 0 #EFE8D8,inset 0 -4px 0 #D6C9AC}
+.bk-slot>.bk-stack{top:2px;bottom:-6px;transform:translateZ(-4px)}
+.bk-right>.bk-stack{left:0;right:calc(var(--stack,8px) * -1);border-radius:0 3px 3px 0}
+.bk-left>.bk-stack{left:calc(var(--stack,8px) * -1);right:0;border-radius:3px 0 0 3px}
+.bk-face .bk-stack{top:16px;height:650px;border-radius:3px}
+.is-cover>.bk-case,.is-cover>.bk-stack,.is-block>.bk-case{display:none}
+
+/* the bookmark */
+.bk-ribbon{position:absolute;left:0;top:652px;width:12px;height:56px;pointer-events:none;
+  background:linear-gradient(90deg,#8E0B21,#D6203D 40%,#A30D26);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 
 /* ---- the closed book: two boards, the page block between them, --t pixels thick ---- */
 .bk-solid{display:none;position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
-.is-cover>.bk-solid{display:block}
-.bk-board,.bk-edge{position:absolute;display:block}
-.bk-board{inset:0;border-radius:5px 16px 16px 5px;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),var(--cloth)}
-.is-end .bk-board{border-radius:16px 5px 5px 16px}
-.bk-board--front{transform:translateZ(calc(var(--k) * -1.5px))}
-.bk-board--back{transform:translateZ(calc(var(--t,72) * -1px + var(--k) * 1.5px))}
+.is-cover>.bk-solid,.is-block>.bk-solid{display:block}
+.is-block>.bk-solid>.bk-board--front{display:none}
+.bk-board,.bk-edge{position:absolute}
+.bk-board{left:0;top:-14px;width:454px;height:688px;border-radius:2px 5px 5px 2px;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),var(--cloth)}
+.bk-reader:not(.is-single) .bk-left .bk-board{left:-14px;border-radius:5px 2px 2px 5px}
+.bk-board--front{transform:translateZ(calc(var(--k) * -1.2px))}
+.bk-board--back{transform:translateZ(calc(var(--t,72) * -1px + var(--k) * 1.2px))}
 .bk-board--back[style="--k:0"]{box-shadow:0 20px 30px rgba(0,0,0,.5)}
-.bk-board--front[style="--k:1"]{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),var(--cloth)}
 .bk-edge{transform-origin:0 0}
-.bk-edge--spine{left:0;top:0;width:calc(var(--t,72) * 1px);height:660px;transform:rotateY(90deg);
-  background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 35%,rgba(0,0,0,.45)),var(--cloth)}
-.is-end .bk-edge--spine{left:440px}
-.bk-edge--fore{left:429px;top:11px;width:calc(var(--t,72) * 1px - 18px);height:638px;transform:translateZ(-9px) rotateY(90deg);
-  background:linear-gradient(rgba(0,0,0,.05),transparent 30%,rgba(0,0,0,.22)),repeating-linear-gradient(90deg,#F1EBDD 0 2px,#C7B898 2px 3px)}
-.is-end .bk-edge--fore{left:11px}
-.bk-edge--head,.bk-edge--tail{left:4px;width:425px;height:calc(var(--t,72) * 1px - 18px);transform:translateZ(-9px) rotateX(-90deg);
-  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30px),repeating-linear-gradient(0deg,#EDE6D5 0 2px,#BFAF8D 2px 3px)}
-.is-end .bk-edge--head,.is-end .bk-edge--tail{left:11px;background:linear-gradient(270deg,rgba(0,0,0,.35),transparent 30px),repeating-linear-gradient(0deg,#EDE6D5 0 2px,#BFAF8D 2px 3px)}
-.bk-edge--head{top:11px}
-.bk-edge--tail{top:649px}
+.bk-edge--spine{left:0;top:-14px;width:calc(var(--t,72) * 1px - 2px);height:688px;transform:translateZ(-2px) rotateY(90deg);
+  background:var(--bk-weave),linear-gradient(90deg,rgba(255,255,255,.18),transparent 35%,rgba(0,0,0,.45)),var(--cloth)}
+.bk-edge--fore{left:440px;top:0;width:calc(var(--t,72) * 1px - 14px);height:660px;transform:translateZ(-7px) rotateY(90deg);
+  background:linear-gradient(rgba(0,0,0,.05),transparent 30%,rgba(0,0,0,.2)),repeating-linear-gradient(90deg,#F1EBDD 0 2px,#D2C4A5 2px 3px)}
+.bk-reader:not(.is-single) .bk-left .bk-edge--spine{left:440px}
+.bk-reader:not(.is-single) .bk-left .bk-edge--fore{left:0}
 
 /* the fold in the middle */
 .bk-reader:not(.is-single) .bk-slot:not(.is-cover) .bk-box::after,
 .bk-gutter{content:"";position:absolute;top:0;bottom:0;width:42px;pointer-events:none}
 .bk-reader:not(.is-single) .bk-left:not(.is-cover) .bk-box::after,.bk-gutter--right{right:0;background:linear-gradient(to left,rgba(40,24,10,.28),rgba(40,24,10,.08) 45%,transparent)}
 .bk-reader:not(.is-single) .bk-right:not(.is-cover) .bk-box::after,.bk-gutter--left{left:0;background:linear-gradient(to right,rgba(40,24,10,.28),rgba(40,24,10,.08) 45%,transparent)}
-.bk-gutter{display:block}
 
-/* ---- the turning leaf ---- */
-.bk-leaf{position:absolute;top:0;width:0;height:660px;transform-style:preserve-3d;pointer-events:none}
-.bk-strip{position:absolute;left:0;top:0;height:660px;transform-style:preserve-3d;transform-origin:0 50%}
-.is-mirror .bk-strip{transform-origin:100% 50%}
-.bk-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.bk-face--back{transform:rotateY(180deg)}
-.bk-face.is-empty{background:#F7F3EA}
-.bk-shade{position:absolute;inset:0;display:block}
-.is-board .bk-face{border-radius:5px 16px 16px 5px}
-.is-board .bk-face.is-empty{background:#D8CDB6}
-.is-board .bk-face--back{transform:rotateY(180deg) translateZ(9px);border-radius:16px 5px 5px 16px}
-.is-board.is-mirror .bk-face{border-radius:16px 5px 5px 16px}
-.is-board.is-mirror .bk-face--back{border-radius:5px 16px 16px 5px}
-.bk-ply{position:absolute;inset:0;display:block;border-radius:5px 16px 16px 5px;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),var(--cloth)}
-.is-board.is-mirror .bk-ply{border-radius:16px 5px 5px 16px}
-.bk-blob{position:absolute;top:0;height:660px;display:block;opacity:0;pointer-events:none;transform:translateZ(.4px);
+/* ---- the turning leaf: a flat layer; every strip is placed on it by the script ---- */
+.bk-leaf{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transform:translateZ(2px)}
+.bk-face,.bk-rim{position:absolute;left:0;top:0;height:660px;transform-origin:0 0;will-change:transform}
+.bk-face{overflow:hidden;background:#F7F3EA}
+.bk-leaf:not(.is-board) .bk-face{background:none}
+.bk-shade{position:absolute;inset:0}
+.is-board .bk-face,.is-board .bk-rim{height:688px;border-radius:2px 5px 5px 2px}
+.is-board .bk-face--l{border-radius:5px 2px 2px 5px}
+.is-board .bk-face.is-outside{background:var(--cloth)}
+.bk-endpaper{position:absolute;top:14px;width:440px;height:660px;background:var(--bk-weave),#D8CDB6}
+.bk-rim{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),var(--cloth)}
+.bk-blob{position:absolute;top:0;height:660px;opacity:0;pointer-events:none;transform:translateZ(1px);
   background:linear-gradient(90deg,transparent,#1B0F08 30%,#1B0F08 70%,transparent)}
 .bk-bar{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:20px}
 .bk-bar button,.bk-bar a{font:16px var(--bk-serif);color:inherit;background:transparent;border:1px solid currentColor;border-radius:2px;padding:8px 14px;cursor:pointer;text-decoration:none}
 .bk-bar button:disabled{opacity:.35;cursor:default}
 .bk-count{min-width:12em;text-align:center;font-style:italic}
+@media (max-width:520px){
+  .bk-bar{gap:8px}
+  .bk-bar button,.bk-bar a{font-size:14px;padding:7px 10px}
+  .bk-count{order:-1;flex-basis:100%}
+}
 .bk-zoom{border:0;padding:12px;max-width:min(1200px,96vw);background:#0F0D0C}
 .bk-zoom::backdrop{background:rgba(0,0,0,.8)}
 .bk-zoom img{display:block;max-width:100%;max-height:80vh}
 .bk-zoom button{font:16px var(--bk-serif);margin-bottom:8px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.bk-spread{transition:none}}
+
 
 /* ---- the site's fonts, for the pages that do not load site.css ---- */
 @font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-500-roman.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-500-italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
 @font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-700-roman.woff2) format("woff2");font-weight:700 900;font-display:swap}
 @font-face{font-family:"CMU Serif";src:url(../fonts/cmu-serif-700-italic.woff2) format("woff2");font-weight:700 900;font-style:italic;font-display:swap}
+@font-face{font-family:"CMU Typewriter Text";src:url(../fonts/cmu-typewriter-text-500-roman.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 /* ---- library: a dim reading room, the shelf below ---- */
 .bk-page-library{margin:0;min-height:100vh;background:radial-gradient(ellipse 900px 640px at 50% 35%,#3A2C20,#0F0D0C 75%)}

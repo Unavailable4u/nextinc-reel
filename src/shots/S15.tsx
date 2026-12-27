@@ -1,7 +1,7 @@
 import { SHOT_KEYFRAMES } from "../config/camera";
 import { defineShot } from "./define";
 
-// S15 - Set down and settle (Patch 17). The carry is the ledger's: on frame 2880 Mini Me leaves the hand (the sway fades out, the book is
+// S15 - Set down and settle (Patch 17). The carry is the ledger's: on frame 2880 MiniMe leaves the hand (the sway fades out, the book is
 // carried to the left of the pile, turned flat and lowered, `book/rig/setDown.ts`), touches the desk on frame 2940 (beat 98, the middle of
 // the shot: a carry of 60 frames, which for the book's 560 g is a speed of 1.48, see `BOOK_SCRIPT`) and has settled by 2952 (the rebound of
 // 0.3 mm by the spring `settle`, 4 to 6 frames). While it comes down the contact patch under it tightens (`contactLook` in

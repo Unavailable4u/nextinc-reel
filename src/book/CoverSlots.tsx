@@ -9,7 +9,7 @@ import { FOIL_LIFT_CM, PRINT_LIFT_CM, spineHalfGeometry, stampMaterial, printMat
 import { anchorFrames, type AnchorName } from "./geometry";
 
 /**
- * A book's painted covers, loaded (the site's fonts, the Mini Me mark file), planned and painted once per book and shared. Holds the
+ * A book's painted covers, loaded (the site's fonts, the MiniMe mark file), planned and painted once per book and shared. Holds the
  * render with `delayRender` until they are ready, so no frame is drawn without them. `enabled` false loads nothing and returns null.
  * A missing font throws through `cancelRender`: a cover painted in a fallback face must never reach a frame.
  */

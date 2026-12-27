@@ -168,14 +168,14 @@ export function publisherXOps(ctx: Ctx, cx: number, cy: number, width: number, r
 }
 
 /**
- * The traced Mini Me mark, `width` px wide, centred on `cx`, with its top edge at `y` px (`anchor` "top") or its middle there
+ * The traced MiniMe mark, `width` px wide, centred on `cx`, with its top edge at `y` px (`anchor` "top") or its middle there
  * ("centre"). The file is `public/brand/mini-me-mark.svg`, drawn by hand (Patch 08, "Before you start"); when it is missing the
  * mark is left off and the plan says so, because redrawing a logo by eye is exactly what this file is for not doing.
  */
 export function tracedMarkOps(ctx: Ctx, cx: number, y: number, width: number, paint: Paint, anchor: "top" | "centre" = "top"): ShapeOp[] {
   const svg = ctx.tokens.miniMeMarkSvg;
   if (svg === null) {
-    ctx.notes.push("the Mini Me mark is missing: vectorise mini-me-logo.png (Inkscape: Path > Trace Bitmap, then Object to Path) and save it as public/brand/mini-me-mark.svg");
+    ctx.notes.push("the MiniMe mark is missing: vectorise mini-me-logo.png (Inkscape: Path > Trace Bitmap, then Object to Path) and save it as public/brand/mini-me-mark.svg");
     return [];
   }
   const parsed = parseSvgPaths(svg);

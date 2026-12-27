@@ -190,7 +190,7 @@ test("patch 19: the words of the labels are the snapshot's (title, year and stat
     eq(t.volume, `Vol. ${["I", "II", "III", "IV"][i]}`);
     eq(JSON.stringify(t), JSON.stringify({ volume: `Vol. ${getRiserLabel(id).volumeNumeral}`, name: getRiserLabel(id).title, sub: `${getRiserLabel(id).year} - ${getRiserLabel(id).statusText}` }));
   });
-  eq(labelText("mini-me").sub.endsWith("coming soon"), true, "Mini Me stays coming soon");
+  eq(labelText("mini-me").sub.endsWith("coming soon"), true, "MiniMe stays coming soon");
   const src = read("src/fx/Labels.tsx") + read("src/config/labels.ts") + read("src/fx/labelLayout.ts");
   for (const id of BOOK_IDS) for (const w of [getBook(id).title, getBook(id).status, String(getBook(id).year)]) eq(src.includes(`"${w}"`), false, `"${w}" is not typed in the label sources`);
   truthy(read("src/fx/Labels.tsx").includes("labelText("), "the component reads the words from labelText");

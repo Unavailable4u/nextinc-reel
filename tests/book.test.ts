@@ -12,7 +12,7 @@ const F32 = 1e-5;
 
 test("the four books: thickness, weight and trim as in guide 04 section 1", () => {
   eq(BOOK_IDS.length, 4);
-  near(BOOKS["mini-me"].spine, 2.4, 1e-9, "Mini Me spine");
+  near(BOOKS["mini-me"].spine, 2.4, 1e-9, "MiniMe spine");
   near(BOOKS["spherex-blink"].spine, 1.8, 1e-9, "SPHEREx spine");
   near(BOOKS.minilocker.spine, 2.0, 1e-9, "MiniLocker spine");
   near(BOOKS["next-inc-immersive"].spine, 1.6, 1e-9, "Immersive spine");

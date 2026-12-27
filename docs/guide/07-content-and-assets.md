@@ -31,7 +31,7 @@ Everything on screen that **states a fact** is read from `src/data/site-snapshot
 
 | Book | QR 1 | QR 2 |
 |---|---|---|
-| Mini Me | case study page `https://www.wearenext.tech/project.html?p=mini-me` | film `https://youtu.be/4fNrtf8CX_o` (the Chat tab film, 1:03) |
+| MiniMe | case study page `https://www.wearenext.tech/project.html?p=mini-me` | film `https://youtu.be/4fNrtf8CX_o` (the Chat tab film, 1:03) |
 | SPHEREx | live `https://spherex-blink-web.vercel.app/` | repo `https://github.com/Unavailable4u/spherex-blink` |
 | MiniLocker | repo `https://github.com/shaikh-dotcom/MiniLocker` | film `https://youtu.be/q5bYqguilGs` (Blast Radius Zero, 2:50) |
 | Immersive | live `https://next-in-c.onrender.com/` | repo `https://github.com/shaikh-dotcom/Next-In-C` |
@@ -40,7 +40,7 @@ The table is a **snapshot of the data at the time of writing**; the film builds 
 
 ## 4. Open conflict: `minime.app`
 
-Your Mini Me cover art (`assets/img/projects/mini-me/cover.webp`) shows a "Try MiniMe" button and `minime.app`. But the website repo's `docs/projects/BRIEFS.md` says Mini Me has **no links: no repo, no domain, no product URL; do not invent one**, and `projects.js` has no `links` for it. The film follows the data. **Therefore the Mini Me book shows no `minime.app` anywhere and no "Try" button**, and its QR codes point only to the case study and the film. If `minime.app` is now real and public, update `projects.js` first (the film follows). Record the answer in `docs/DECISIONS.md` as D-17.
+Your MiniMe cover art (`assets/img/projects/mini-me/cover.webp`) shows a "Try MiniMe" button and `minime.app`. But the website repo's `docs/projects/BRIEFS.md` says MiniMe has **no links: no repo, no domain, no product URL; do not invent one**, and `projects.js` has no `links` for it. The film follows the data. **Therefore the MiniMe book shows no `minime.app` anywhere and no "Try" button**, and its QR codes point only to the case study and the film. If `minime.app` is now real and public, update `projects.js` first (the film follows). Record the answer in `docs/DECISIONS.md` as D-17.
 
 ## 5. Do not publish (copied from your briefs, applies to every page)
 
@@ -62,7 +62,7 @@ Never put on a page, label or caption: financial strategy, pricing tiers, token 
 
 Budgets for the film's own inputs: a screenshot at most 400 KB, a poster at most 300 KB (the site's budgets are stricter, 200 KB and 100 KB, for the website only).
 
-### Mini Me
+### MiniMe
 | Need | Status | Spec |
 |---|---|---|
 | Logo | exists (`nextinc/assets/img/brand/mini-me-logo.png`, 512 px raster) | Patch 08 vectorises it to `public/brand/mini-me-mark.svg` |
@@ -78,7 +78,7 @@ The five MiniLocker images in `minilocker-film/public/deck/` are **full-screen c
 1. **Crop to the app content only** (the area below the address bar, above the taskbar, left of the icon strip). Keep the original untouched and save the crop as a new file.
 2. Nothing personal or off-topic may be visible: no other tabs, no taskbar icons, no tokens, keys or masked key fields, no other products' names.
 3. **The domain must not appear.** Your site's briefs say MiniLocker has no live URL on the site ("do not add a Visit button"), so a visible address bar contradicts the data. If that domain is now real and public, put it in `projects.js` first.
-4. Check the same things on every Mini Me and Immersive screenshot you supply.
+4. Check the same things on every MiniMe and Immersive screenshot you supply.
 5. Save as PNG at the cropped native size (at least 1400 px wide), then Patch 09 creates its own page-sized version.
 
 ### SPHEREx Blink Comparator

@@ -3,7 +3,7 @@ import { defineShot } from "./define";
 
 // S21 - Book 2: close and set down (Patch 18). Everything overlaps, the way a hand that knows the book does it (the book's moves are 30 percent faster): the pages go back
 // to the front as one quick chunk from 3816 (S20's last frames) (it lands on 3852, the 49 sheets and 2 leaves of the script), the carry starts on 3840 (the first frame beside the pile, the
-// ledger's), the board starts to swing on 3846 as the chunk lands and lands on 3884 (38 frames), and the book touches the desk beside Mini Me on frame 3900 (beat 130) after a
+// ledger's), the board starts to swing on 3846 as the chunk lands and lands on 3884 (38 frames), and the book touches the desk beside MiniMe on frame 3900 (beat 130) after a
 // carry of 60 frames, with the rebound of 0.3 mm done by 3912. Two books now lie beside a pile of one: the ledger has MiniLocker "beside" from 3840 and SPHEREx alone in the pile.
 //
 // The camera is the glide that S20's key starts: 60 frames of ease-in (3810-3870), a straight run to 3900 and 60 of ease-out to the pile view on 3960 (M 4.63, focus 40), the

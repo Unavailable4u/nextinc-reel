@@ -22,7 +22,7 @@ let paintedKey = "";
 
 /**
  * THE TEXTURE LIFECYCLE OF THE PAGES (Patch 15, guide 02: one book's pages alive at a time). The pages a frame needs are the ones of its
- * act (`BOOKS_OPEN_IN_ACT`: Mini Me's in Acts 3 to 5, MiniLocker's in Act 6): they are painted when the film first reaches the act
+ * act (`BOOKS_OPEN_IN_ACT`: MiniMe's in Acts 3 to 5, MiniLocker's in Act 6): they are painted when the film first reaches the act
  * (`prepareAct`), the render is held (`delayRender`) until they are, and when the film is in an act that does not need a book any more
  * its textures are freed (`releasePageTexture`) and its canvases dropped (`disposeAct`). Frames of Acts 0 to 2 load nothing and wait for
  * nothing. The painted pages are a pure function of the data (the cache key of `paint/pages`), so a frame looks the same however the

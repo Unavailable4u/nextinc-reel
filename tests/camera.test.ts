@@ -339,7 +339,7 @@ test("operator: the camera is locked off while a book is held up to the camera, 
     for (let f = a - r.blendIn; f < a; f++) truthy(lockGain(f + 1) <= lockGain(f) + 1e-12, `falls at ${f}`);
     for (let f = b; f < b + r.blendOut; f++) truthy(lockGain(f + 1) >= lockGain(f) - 1e-12, `rises at ${f}`);
   }
-  // the cover hero and the reading shots of Mini Me and the gallery and film shots of MiniLocker are locked, the walk and the first lean-in are not
+  // the cover hero and the reading shots of MiniMe and the gallery and film shots of MiniLocker are locked, the walk and the first lean-in are not
   near(lockGain(1200), 0, 1e-12);
   near(lockGain(2400), 0, 1e-12);
   near(lockGain(3300), 0, 1e-12);

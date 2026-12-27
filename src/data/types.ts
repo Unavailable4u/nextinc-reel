@@ -1,5 +1,5 @@
 // Shapes of the website's four data files (nextinc/assets/data/{site,projects,films,team}.js) as the film reads them.
-// Optional fields are exactly the ones the site's own data leaves out for some projects (for example Mini Me has no `links`,
+// Optional fields are exactly the ones the site's own data leaves out for some projects (for example MiniMe has no `links`,
 // `brief`, `approach`, `outcome` or `gallery`). Required fields are read through selectors that throw when they are missing.
 
 export interface SiteInfo {
@@ -123,7 +123,7 @@ export interface Book {
   volume: number;
   /** "I", "II", ... (D-19) */
   volumeNumeral: string;
-  /** the data's title, e.g. "Mini Me". The cover may use a brand spelling: src/config/bookText.ts (D-08) */
+  /** the data's title, e.g. "MiniMe". The cover may use a brand spelling: src/config/bookText.ts (D-08) */
   title: string;
   year: number;
   category: string;
@@ -138,7 +138,7 @@ export interface Book {
   tags: string[];
   palette: string;
   motif: string;
-  /** website-repo path of the cover image (do not draw Mini Me's: see D-17) */
+  /** website-repo path of the cover image (do not draw MiniMe's: see D-17) */
   cover: string;
   gallery: GalleryItem[];
   links: ProjectLinks;

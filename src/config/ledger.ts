@@ -7,7 +7,7 @@
 // (the set is being changed out of sight) or not in the scene yet. The riser's poses come from `config/riser.ts`, the pile's from
 // `config/books.ts`; this file only says which one applies at a frame.
 //
-// The SCRIPT of a book (`BOOK_SCRIPT`) holds the frames of its moves: Mini Me's (Patches 14 to 17) and the second book's (Patch 18: the lift, the
+// The SCRIPT of a book (`BOOK_SCRIPT`) holds the frames of its moves: MiniMe's (Patches 14 to 17) and the second book's (Patch 18: the lift, the
 // cover on its title spread, the short riffle, the film spread, the page-back, the close and the set-down). A shot patch may change a start
 // frame, never a rig.
 
@@ -117,7 +117,7 @@ export function besidePose(id: BookId): BookPose {
  * A page turn: it starts at a frame, takes 54 frames (36 if quick) and turns the next sheet over to the left, or (dir -1) the top sheet of
  * the left stack back.
  *
- * Two numbers say what a turn does to the book beyond the one sheet it draws (Patch 16). The block has many sheets (128 for Mini Me) but the
+ * Two numbers say what a turn does to the book beyond the one sheet it draws (Patch 16). The block has many sheets (128 for MiniMe) but the
  * painted pages are a short list (`BOOK_PAGES`, 6 leaves), so a turn can carry more than one of each:
  *   `through`  how many sheets of the BLOCK the two stacks change by (the number the Book is given as `turned`); default 1
  *   `leaves`   how many leaves of the PAGE LIST the faces move on by; default 1
@@ -141,7 +141,7 @@ export interface TurnEvent {
   leaves?: number;
   /**
    * How fast a riffle's sheets go (Patch 18): the frames one sheet takes to turn and the gap between the starts of the first two sheets and
-   * of the last two. Without it the riffle is the config's (`SHEET.riffle`: 30 frames a sheet, gaps 6 to 10, which is 110 frames for Mini Me's
+   * of the last two. Without it the riffle is the config's (`SHEET.riffle`: 30 frames a sheet, gaps 6 to 10, which is 110 frames for MiniMe's
    * 11 sheets). The second book's short riffle is 10 sheets of 20 frames with gaps of 3 to 5: 56 frames from the first start to the last landing.
    */
   pace?: Pick<RiffleParams, "turnFrames" | "gapFrom" | "gapTo">;
@@ -187,7 +187,7 @@ export const BOOK_SCRIPT: Partial<Record<BookId, BookScript>> = {
     lift: { start: 3000, speed: 1.3 }, // S16: the press on 3000, the rise ends on 3065, settled on 3100
     cover: [
       { kind: "open", start: 3360, opts: { speed: 1.3 } }, // S18: the board swings 41 frames and has settled on 3419; the book opens on its title page (colophon on the left), no turn
-      // S21: the board starts as the flipped-back chunk lands (3852) and lands on 3884, 38 frames at a speed of 1.72 (Mini Me's 50 frames, 30 percent shorter)
+      // S21: the board starts as the flipped-back chunk lands (3852) and lands on 3884, 38 frames at a speed of 1.72 (MiniMe's 50 frames, 30 percent shorter)
       { kind: "close", start: 3846, opts: { speed: 1.72 } },
     ],
     turns: [
@@ -197,7 +197,7 @@ export const BOOK_SCRIPT: Partial<Record<BookId, BookScript>> = {
       // uncovered from about 3708 (the sheet is vertical on 3708) and nothing crosses it until the page-back sheet is vertical on 3834
       { start: 3690, quick: true },
       // S21: the pages go back to the front as one quick chunk (the 49 sheets turned and the 2 leaves), so the block is closed on 0 turned. One chunk and not
-      // two, as Mini Me's: while a chunk is in the air the right face keeps the page under it (the QR page, index 5) until the sheet has crossed over it,
+      // two, as MiniMe's: while a chunk is in the air the right face keeps the page under it (the QR page, index 5) until the sheet has crossed over it,
       // and two chunks 6 frames apart would have swapped that page for the gallery's on the second one's start, 12 frames before the first one is vertical
       { start: 3816, dir: -1, quick: true, through: 49, leaves: 2 },
     ],

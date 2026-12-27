@@ -2,14 +2,17 @@
    Needs pages.js. Returns { open(slug), play(), stop(), next(), prev() }.
    The two visible pages are always flat; a page only bends while it is turning, so links and video keep working.
    The bend uses the numbers of the film's sheets (src/config/sheets.ts, src/book/sheetShape.ts): a leaf is cut into narrow
-   strips, the gutter stays flat, the outer edge curls, leaves late, lands late and rebounds a little. Covers are boards and
-   stay rigid. A closed book is a solid: two boards with rounded corners and a block of pages between them. */
+   strips, the gutter stays flat, the outer edge curls, leaves late, lands late and rebounds a little. Each strip is projected
+   here and drawn as a flat four-cornered shape in back-to-front order, so no two layers cut through each other. Covers are
+   boards: rigid, larger than the pages, and on screen all the way through a turn. */
 (function () {
   "use strict";
   var NEXT = (window.NEXT = window.NEXT || {});
   var W = 440, H = 660;
   /* room around the pages: for the boards, the tilted closed book and the page that rises towards the reader */
   var PADX = 34, PADY = 76;
+  /* a board stands SQ past the pages at the head, tail and fore-edge. THIN: the block under one side of an open book */
+  var SQ = 14, BOARD_W = W + SQ, BOARD_H = H + SQ * 2, BOARD_T = 7, THIN = 16, PERSPECTIVE = 2600;
 
   /* one turn: the film's 54 frames at 60 fps; then the free edge settles */
   var TURN_MS = 900, SETTLE_MS = 320, STRIPS = 18;
@@ -55,12 +58,12 @@
   /* one side of the book: the board and page edges of an open book, the solid of a closed one, and the page itself */
   function slotHtml(side) {
     var boards = "", k;
-    for (k = 1; k <= 6; k++) boards += '<i class="bk-board bk-board--front" style="--k:' + k + '"></i>';
-    for (k = 6; k >= 0; k--) boards += '<i class="bk-board bk-board--back" style="--k:' + k + '"></i>';
+    for (k = 5; k >= 0; k--) boards += '<i class="bk-board bk-board--back" style="--k:' + k + '"></i>';
+    var front = "";
+    for (k = 5; k >= 1; k--) front += '<i class="bk-board bk-board--front" style="--k:' + k + '"></i>';
     return '<div class="bk-slot ' + side + ' is-empty"><i class="bk-case"></i><i class="bk-stack"></i>' +
       '<div class="bk-solid">' + boards +
-        '<i class="bk-edge bk-edge--spine"></i><i class="bk-edge bk-edge--fore"></i>' +
-        '<i class="bk-edge bk-edge--head"></i><i class="bk-edge bk-edge--tail"></i></div>' +
+        '<i class="bk-edge bk-edge--spine"></i><i class="bk-edge bk-edge--fore"></i>' + front + '</div>' +
       '<div class="bk-box"></div></div>';
   }
 
@@ -72,8 +75,9 @@
     host.classList.add("bk", "bk-reader");
     host.innerHTML =
       '<div class="bk-view" tabindex="0" role="group" aria-roledescription="book"><div class="bk-stage">' +
-        '<div class="bk-spread">' + slotHtml("bk-left") + slotHtml("bk-right") + '</div></div></div>' +
+        '<div class="bk-spread"><i class="bk-ribbon"></i>' + slotHtml("bk-left") + slotHtml("bk-right") + '</div></div></div>' +
       '<div class="bk-bar"><button type="button" data-act="prev">Previous page</button>' +
+        '<button type="button" data-act="contents">Contents</button>' +
         '<span class="bk-count" aria-live="polite"></span>' +
         '<button type="button" data-act="next">Next page</button>' +
         '<button type="button" data-act="play">Play</button>' +
@@ -83,6 +87,7 @@
     function $(s) { return host.querySelector(s); }
     var view = $(".bk-view"), stage = $(".bk-stage"), spread = $(".bk-spread");
     var left = $(".bk-left"), right = $(".bk-right"), zoom = $(".bk-zoom"), playBtn = $('[data-act="play"]');
+    var ribbon = $(".bk-ribbon");
 
     function makeViews() {
       var n = book.pages.length, out = [], i;
@@ -95,33 +100,56 @@
 
     function isCover(i) { return i != null && book.pages[i].kind === "cover"; }
 
+    /* how thick the stack of page edges is beside page i: it grows on the left and shrinks on the right */
+    function stackFor(slot, i) {
+      var read = i / (book.pages.length - 1);
+      return Math.round(3 + 8 * (slot === left ? read : 1 - read));
+    }
+
     function fill(slot, i) {
       var box = slot.querySelector(".bk-box");
+      slot.classList.remove("is-block");
+      slot.style.removeProperty("--t");
       slot.classList.toggle("is-empty", i == null);
       slot.classList.toggle("is-cover", isCover(i));
-      slot.classList.toggle("is-end", i != null && i === book.pages.length - 1);
       if (i == null) { box.innerHTML = ""; return; }
       NEXT.renderPage(box, book, i);
-      /* the stack of page edges grows on the left and shrinks on the right as the book is read */
-      var read = i / (book.pages.length - 1);
-      slot.style.setProperty("--stack", Math.round(3 + 13 * (slot === left ? read : 1 - read)) + "px");
+      slot.style.setProperty("--stack", stackFor(slot, i) + "px");
     }
 
     /* where the book stands: centred; a closed book is turned a little so its thickness shows */
-    function frame(b) {
-      var shift = single ? 0 : b[0] == null ? -W / 2 : b[1] == null ? W / 2 : 0;
-      var cx = single ? W / 2 : b[0] == null ? W * 1.5 : b[1] == null ? W / 2 : W;
+    function stance(b) {
       var only = b[0] == null ? b[1] : b[1] == null ? b[0] : null;
       var closed = isCover(only);
-      var rx = closed ? -8 : 0, ry = closed ? (only === 0 ? -30 : 30) : 0;
-      spread.style.transform = "translateX(" + shift + "px) translate3d(" + cx + "px," + H / 2 + "px,0) rotateX(" + rx +
-        "deg) rotateY(" + ry + "deg) translate3d(" + -cx + "px," + -H / 2 + "px,0)";
+      /* the bookmark hangs from the spine and stays with the book through every turn */
+      var spine = single ? 0 : W, t = Number(host.style.getPropertyValue("--t")) || 72;
+      return {
+        closed: closed,
+        ribbonX: !closed ? spine - 6 : !single && b[1] == null ? spine - 44 : spine + 30,
+        ribbonZ: closed ? -t / 2 : -12,
+        shift: single ? 0 : b[0] == null ? -W / 2 : b[1] == null ? W / 2 : 0,
+        cx: single ? W / 2 : b[0] == null ? W * 1.5 : b[1] == null ? W / 2 : W,
+        rx: closed ? -8 : 0,
+        ry: closed ? (single || only === 0 ? -30 : 30) : 0
+      };
     }
+
+    /* puts the book in stance p, or part of the way (k, 0 to 1) from stance o to it */
+    function place(p, o, k) {
+      function mix(name) { return o ? o[name] + (p[name] - o[name]) * k : p[name]; }
+      var cx = mix("cx");
+      spread.style.transform = "translateX(" + mix("shift") + "px) translate3d(" + cx + "px," + H / 2 + "px,0) rotateX(" + mix("rx") +
+        "deg) rotateY(" + mix("ry") + "deg) translate3d(" + -cx + "px," + -H / 2 + "px,0)";
+      ribbon.style.transform = "translate3d(" + mix("ribbonX") + "px,0," + mix("ribbonZ") + "px)";
+    }
+
+    function frame(b) { place(stance(b)); }
 
     function status() {
       $(".bk-count").textContent = (v + 1) + " of " + views.length;
       $('[data-act="prev"]').disabled = v === 0;
       $('[data-act="next"]').disabled = v === views.length - 1;
+      $('[data-act="contents"]').hidden = !book.pages.some(function (p) { return p.kind === "contents"; });
     }
 
     function show(t) {
@@ -130,20 +158,26 @@
       frame(views[t]); status();
     }
 
-    /* a page drawn once, off screen but in the document so long text can be measured; the strips take copies of it */
-    function drawFace(i, gutter) {
-      if (i == null) return null;
+    /* to another place without a turn (a new book, back to the start): nothing slides about, the book fades in */
+    function jump(t) {
+      show(t);
+      if (!still.matches && stage.animate) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+    }
+
+    /* a page drawn once, off screen but in the document so long text can be measured; the leaf takes copies of it */
+    function drawPage(i, side) {
       var box = el("div", "bk-measure");
       spread.appendChild(box);
       NEXT.renderPage(box, book, i);
       var page = box.firstChild;
       box.remove();
-      if (!single && !isCover(i)) page.appendChild(el("i", "bk-gutter bk-gutter--" + gutter));
+      if (!single && !isCover(i)) page.appendChild(el("i", "bk-gutter bk-gutter--" + (side === "r" ? "left" : "right")));
       return page;
     }
 
+    /* one face of one strip: the part of a page that starts "offset" from the strip's left edge */
     function makeFace(cls, page, offset) {
-      var face = el("div", "bk-face" + cls + (page ? "" : " is-empty"));
+      var face = el("div", "bk-face " + cls);
       if (page) {
         var copy = page.cloneNode(true);
         copy.style.marginLeft = offset + "px";
@@ -154,112 +188,197 @@
       return { el: face, shade: shadeBox };
     }
 
-    /* The leaf: strips hinged one after another from the gutter. mirror: it starts on the left and turns to the right. */
-    function makeLeaf(frontPage, backPage, mirror, rigid) {
-      var leaf = el("div", "bk-leaf" + (mirror ? " is-mirror" : "") + (rigid ? " is-board" : ""));
-      var n = rigid ? 1 : STRIPS, w = W / n, o = rigid ? 0 : 1.4, strips = [], j, k;
-      leaf.style.left = (single ? 0 : W) + "px";
+    /* one face of a board, as it looks lying on the right ("r") or on the left ("l"). A cover index shows the outside of
+       the board; any other index shows the inside, with that page on it; null is the bare endpaper (one-page view). */
+    function boardFace(i, side) {
+      var face = makeFace("bk-face--" + side + (isCover(i) ? " is-outside" : " is-inside"), null, 0);
+      var x = side === "r" ? 0 : SQ;
+      if (i == null) {
+        var paper = el("i", "bk-endpaper");
+        paper.style.left = x + "px";
+        face.el.insertBefore(paper, face.shade);
+      } else if (isCover(i)) {
+        face.el.insertBefore(drawPage(i, side), face.shade);
+      } else {
+        var stack = el("i", "bk-stack"), page = drawPage(i, side);
+        var px = stackFor(side === "r" ? right : left, i);
+        stack.style.left = (side === "r" ? 0 : SQ - px) + "px";
+        stack.style.width = (W + px) + "px";
+        page.style.position = "absolute";
+        page.style.left = x + "px";
+        page.style.top = SQ + "px";
+        face.el.insertBefore(stack, face.shade);
+        face.el.insertBefore(page, face.shade);
+      }
+      return face;
+    }
+
+    /* The leaf: strips hinged one after another from the gutter. r and l are what it shows on the right and on the left. */
+    function makeLeaf(r, l, board) {
+      var leaf = el("div", "bk-leaf" + (board ? " is-board" : ""));
+      var n = board ? 1 : STRIPS, w = (board ? BOARD_W : W) / n, o = board ? 0 : 1.5, strips = [], j;
+      var rp = !board && r != null ? drawPage(r, "r") : null, lp = !board && l != null ? drawPage(l, "l") : null;
       for (j = 0; j < n; j++) {
-        var strip = el("div", "bk-strip");
-        var inner = -j * w, outer = -(W - (j + 1) * w - o);
-        var front = makeFace("", frontPage, mirror ? outer : inner);
-        var back = makeFace(" bk-face--back", backPage, mirror ? inner : outer);
-        strip.style.width = (w + o) + "px";
-        if (mirror) strip.style.left = -(w + o) + "px";
-        strip.appendChild(front.el);
-        /* a board has an edge */
-        if (rigid) for (k = 1; k < 6; k++) { var e = el("i", "bk-ply"); e.style.transform = "translateZ(" + -1.5 * k + "px)"; strip.appendChild(e); }
-        strip.appendChild(back.el);
-        leaf.appendChild(strip);
-        strips.push({ el: strip, front: front, back: back });
+        var strip = { w: w + o };
+        strip.r = board ? boardFace(r, "r") : makeFace("bk-face--r", rp, -j * w);
+        strip.l = board ? boardFace(l, "l") : makeFace("bk-face--l", lp, -(W - (j + 1) * w - o));
+        strip.r.el.style.width = strip.l.el.style.width = (w + o) + "px";
+        leaf.appendChild(strip.r.el); leaf.appendChild(strip.l.el);
+        /* the edge of the board, seen as it stands up */
+        if (board) { strip.rim = el("i", "bk-rim"); strip.rim.style.width = w + "px"; leaf.appendChild(strip.rim); }
+        strips.push(strip);
       }
       return { el: leaf, strips: strips, width: w };
     }
 
-    /* light on one face of a strip: from l at its left edge to r at its right, with no step where two strips meet */
-    function shade(face, k, l, r) {
-      face.shade.style.background = "linear-gradient(90deg,rgba(27,15,8," + (k * l).toFixed(3) + "),rgba(27,15,8," + (k * r).toFixed(3) + "))";
+    /* Puts a flat w x h element on the four corners of an upright trapezoid: left edge at x0 (from y0, h0 tall), right edge
+       at x1 (from y1, h1 tall). This is the exact picture of a strip seen in perspective. */
+    function drape(node, w, h, x0, y0, h0, x1, y1, h1) {
+      if (x1 - x0 < 0.5) x1 = x0 + 0.5;
+      var k = h0 / h1;
+      node.style.transform = "matrix3d(" + [
+        (x1 * k - x0) / w, (y1 * k - y0) / w, 0, (k - 1) / w,
+        0, h0 / h, 0, 0,
+        0, 0, 1, 0,
+        x0, y0, 0, 1
+      ].map(function (n) { return n.toFixed(8); }).join(",") + ")";
     }
 
-    /* puts the strips and the shadow under them where they belong at progress P */
+    /* light on a face: from a at its left edge to b at its right, with no step where two strips meet */
+    function shade(face, k, a, b) {
+      face.shade.style.background = "linear-gradient(90deg,rgba(27,15,8," + (k * a).toFixed(3) + "),rgba(27,15,8," + (k * b).toFixed(3) + "))";
+    }
+
+    /* puts the leaf, the shadow under it and the block it uncovers where they belong at progress P */
     function pose(T, P, landSec) {
-      var n = T.leaf.strips.length, w = T.leaf.width, dir = T.mirror ? -1 : 1, x = 0, z = 0, lo = 0, hi = 0, top = 0, j;
+      var strips = T.leaf.strips, n = strips.length, w = T.leaf.width, board = T.board;
+      var x = 0, z = 0, lo = 0, hi = 0, top = 0, j;
+      var spine = single ? 0 : W;
+      var height = board ? BOARD_H : H, head = board ? -SQ : 0;
+      /* the book and the leaf move on the same clock */
+      place(T.stance, T.from, ease(T.time));
+      /* the eye: the middle of the stage, in the coordinates of the spread, which slides while a cover turns */
+      var eyeX = (single ? W / 2 : W) - (T.from.shift + (T.stance.shift - T.from.shift) * ease(T.time)), eyeY = H / 2;
       function at(u) {
-        var a = sheetAngle(u, P, landSec, T.rigid);
+        var a = sheetAngle(u, P, landSec, board);
         return T.flip ? Math.PI - a : a;
       }
+      function see(px, pz) {
+        var s = PERSPECTIVE / (PERSPECTIVE - pz);
+        return { x: eyeX + (spine + px - eyeX) * s, y: eyeY + (head - eyeY) * s, h: height * s };
+      }
+      function put(node, width, a, b) { drape(node, width, height, a.x, a.y, a.h, b.x, b.y, b.h); }
+
       for (j = 0; j < n; j++) {
-        var s = T.leaf.strips[j], th = at(T.rigid ? 1 : (j + 0.5) / n);
-        s.el.style.transform = "translate3d(" + (dir * x).toFixed(2) + "px,0," + (z + 0.8).toFixed(2) + "px) rotateY(" +
-          (-dir * th).toFixed(4) + "rad)";
+        var strip = strips[j], th = at(board ? 1 : (j + 0.5) / n), cos = Math.cos(th), sin = Math.sin(th);
+        var inner = see(x, z), outer = see(x + cos * strip.w, z + sin * strip.w);
+        var onRight = outer.x >= inner.x, face = onRight ? strip.r : strip.l, hidden = onRight ? strip.l : strip.r;
         /* light falls off as the paper stands up; the two ends of a strip are shaded apart, so the curve reads as one surface */
-        var a0 = 1 - Math.abs(Math.cos(at(T.rigid ? 1 : j / n))), a1 = 1 - Math.abs(Math.cos(at(T.rigid ? 1 : (j + 1) / n)));
-        shade(s.front, 0.34, T.mirror ? a1 : a0, T.mirror ? a0 : a1);
-        shade(s.back, 0.42, T.mirror ? a0 : a1, T.mirror ? a1 : a0);
-        x += Math.cos(th) * w;
-        z += Math.sin(th) * w;
+        var a0 = 1 - Math.abs(Math.cos(at(board ? 1 : j / n))), a1 = 1 - Math.abs(Math.cos(at(board ? 1 : (j + 1) / n)));
+        hidden.el.style.display = "none";
+        face.el.style.display = "";
+        /* the nearer strip is drawn over the farther one */
+        face.el.style.zIndex = 10 + Math.round(z + sin * w / 2) * 20 + j;
+        put(face.el, strip.w, onRight ? inner : outer, onRight ? outer : inner);
+        shade(face, board ? 0.3 : onRight ? 0.34 : 0.4, onRight ? a0 : a1, onRight ? a1 : a0);
+        if (board) {
+          /* the thickness lies behind whichever face is showing */
+          var back = onRight ? BOARD_T : -BOARD_T;
+          var ri = see(x + sin * back, z - cos * back), ro = see(x + cos * w + sin * back, z + sin * w - cos * back);
+          put(strip.rim, w, onRight ? ri : ro, onRight ? ro : ri);
+          strip.rim.style.zIndex = face.el.style.zIndex - 1;
+        }
+        x += cos * w;
+        z += sin * w;
         lo = Math.min(lo, x); hi = Math.max(hi, x); top = Math.max(top, z);
       }
-      /* the shadow lies on whichever page the sheet is over */
-      var near = x >= 0;
-      var screenRight = T.mirror ? !near : near;
-      var from = near ? 0 : Math.max(0, -hi), to = near ? hi : -lo, spreadPx = BLOB.spread * top;
-      var x0 = Math.max(0, from - spreadPx), x1 = Math.min(W, to + spreadPx);
+
+      /* the shadow lies on whichever page the leaf is over */
+      var onRightSide = x >= 0;
+      var from = onRightSide ? Math.max(0, lo) : Math.max(0, -hi), to = onRightSide ? hi : -lo, grow = BLOB.spread * top;
+      var x0 = Math.max(0, from - grow), x1 = Math.min(W, to + grow);
       var rise = smooth((top - 2) / BLOB.contact), fall = 1 - smooth((top - 0.35 * W) / (0.55 * W));
-      var under = screenRight ? right : left;
-      var origin = single ? 0 : W;
-      T.shadow.style.left = (screenRight ? origin + x0 : origin - x1) + "px";
+      var under = onRightSide ? right : left;
+      T.shadow.style.left = (onRightSide ? spine + x0 : spine - x1) + "px";
       T.shadow.style.width = Math.max(0, x1 - x0) + "px";
-      T.shadow.style.opacity = under.classList.contains("is-empty") || (single && !screenRight) ? 0 : BLOB.max * rise * fall;
+      T.shadow.style.opacity = under.classList.contains("is-empty") || (single && !onRightSide) ? 0 : BLOB.max * rise * fall;
+
+      /* under a cover, the block of pages keeps its thickness and flattens as the book opens (or grows as it closes) */
+      if (T.block) {
+        var full = Number(host.style.getPropertyValue("--t")) || 72;
+        T.block.style.setProperty("--t", (T.opening ? full + (THIN - full) * P : THIN + (full - THIN) * P).toFixed(2));
+      }
+    }
+
+    function dropLeaf() {
+      var T = turning;
+      turning = null;
+      busy = false;
+      if (!T) return null;
+      cancelAnimationFrame(T.raf);
+      T.leaf.el.remove(); T.shadow.remove();
+      return T;
     }
 
     function endTurn() {
-      if (!turning) return;
-      var T = turning;
-      turning = null;
-      cancelAnimationFrame(T.raf);
-      T.leaf.el.remove(); T.shadow.remove();
-      busy = false;
-      show(T.to);
+      var T = dropLeaf();
+      if (T) show(T.to);
+    }
+
+    /* to the spread that holds page i */
+    function goPage(i) {
+      var t = 0;
+      views.forEach(function (w, k) { if (w.indexOf(i) > -1) t = k; });
+      setPlaying(false);
+      if (turning) endTurn();
+      go(t);
     }
 
     function go(t) {
       /* a page that has landed and is only settling does not hold up the next one */
       if (turning && turning.landed) endTurn();
       if (busy || t === v || t < 0 || t >= views.length) return;
-      if (still.matches || Math.abs(t - v) !== 1) return show(t);
+      if (Math.abs(t - v) !== 1) return jump(t);
+      if (still.matches) return show(t);
       var a = views[v], b = views[t], fwd = t > v;
-      var mirror = !fwd && !single;
-      /* the page on each face of the leaf */
-      var fi, bi;
-      if (single) { fi = fwd ? a[1] : b[1]; bi = null; }
-      else if (fwd) { fi = a[1]; bi = b[0]; }
-      else { fi = a[0]; bi = b[1]; }
-      var rigid = isCover(fi) || isCover(bi);
+      /* what the leaf shows when it lies on the right, and when it lies on the left */
+      var r, l;
+      if (single) { r = fwd ? a[1] : b[1]; l = null; }
+      else if (fwd) { r = a[1]; l = b[0]; }
+      else { r = b[1]; l = a[0]; }
+      var last = book.pages.length - 1;
+      /* one page at a time, only the front cover swings: at the end the last page lifts off the closed book */
+      var board = single ? r === 0 : r === 0 || l === 0 || r === last || l === last;
       var T = {
-        to: t, mirror: mirror, rigid: rigid, flip: single && !fwd, landed: false,
-        leaf: makeLeaf(drawFace(fi, mirror ? "right" : "left"), drawFace(bi, mirror ? "left" : "right"), mirror, rigid),
-        shadow: el("i", "bk-blob")
+        to: t, board: board, flip: !fwd, landed: false, time: 0, from: stance(a), stance: stance(b),
+        leaf: makeLeaf(r, l, board), shadow: el("i", "bk-blob"), block: null, opening: false
       };
       busy = true;
       turning = T;
+
+      /* the side the leaf leaves shows what was underneath it; the side it goes to keeps its page until it lands */
+      var uncovered = single || fwd ? right : left;
+      if (!single || fwd) fill(uncovered, b[uncovered === left ? 0 : 1]);
+      /* under a cover lies the block of pages: on the right for the front board, on the left for the back one */
+      if (board) {
+        T.block = single || r === 0 || l === 0 ? right : left;
+        T.opening = T.from.closed;
+        T.block.classList.add("is-block");
+      }
       spread.appendChild(T.shadow);
       spread.appendChild(T.leaf.el);
       pose(T, 0, 0);
-
-      if (single) { if (fwd) fill(right, b[1]); }
-      else if (fwd) fill(right, b[1]);
-      else fill(left, b[0]);
-      frame(b);
 
       var start = null;
       T.raf = requestAnimationFrame(function tick(now) {
         if (turning !== T) return;
         if (start === null) start = now;
-        var ms = now - start, P = ease(ms / TURN_MS);
+        var ms = now - start, P;
+        T.time = Math.min(1, ms / TURN_MS);
+        P = ease(T.time);
         T.landed = ms >= TURN_MS;
         pose(T, P, Math.max(0, ms - TURN_MS) / 1000);
-        if (ms < TURN_MS + (rigid ? 0 : SETTLE_MS)) T.raf = requestAnimationFrame(tick);
+        if (ms < TURN_MS + (board ? 0 : SETTLE_MS)) T.raf = requestAnimationFrame(tick);
         else endTurn();
       });
     }
@@ -293,10 +412,11 @@
 
     host.querySelector(".bk-bar").addEventListener("click", function (ev) {
       var act = ev.target.getAttribute("data-act");
-      if (act === "prev") turn(-1);
+      if (act === "contents") goPage(2);
+      else if (act === "prev") turn(-1);
       else if (act === "next") turn(1);
       else if (act === "play") {
-        if (!playing && v === views.length - 1) show(0);
+        if (!playing && v === views.length - 1) jump(0);
         setPlaying(!playing);
       }
     });
@@ -321,7 +441,11 @@
     });
 
     view.addEventListener("click", function (ev) {
-      var z = ev.target.closest("[data-zoom]"), play = ev.target.closest(".bk-play");
+      var z = ev.target.closest("[data-zoom]"), play = ev.target.closest(".bk-play"), to = ev.target.closest("[data-goto]");
+      if (to) {
+        ev.preventDefault();
+        goPage(+to.getAttribute("data-goto"));
+      }
       if (z) {
         setPlaying(false);
         var pic = z.querySelector("img"), big = zoom.querySelector("img");
@@ -374,22 +498,19 @@
     function open(slug) {
       var next = NEXT.bookPages(slug);
       if (!next) return false;
-      if (turning) {
-        cancelAnimationFrame(turning.raf);
-        turning.leaf.el.remove(); turning.shadow.remove();
-        turning = null;
-      }
+      dropLeaf();
       book = next;
-      busy = false;
       var look = ((NEXT.books || {})[slug] || {}).spine || {};
       host.style.setProperty("--cloth", look.cloth || "#16120E");
       host.style.setProperty("--t", look.thick || 72);
       views = makeViews();
       view.setAttribute("aria-label", book.project.title + ". Use the arrow keys to turn pages.");
+      v = 0;
       var link = $(".bk-download");
       link.href = "assets/books/pdf/" + slug + ".pdf";
       link.setAttribute("download", slug + ".pdf");
-      show(0);
+      host.classList.toggle("is-single", single);
+      jump(0);
       fit();
       if (playing) setPlaying(true);
       return true;
@@ -402,8 +523,15 @@
     }
 
     if (opts.slug) open(opts.slug);
-    /* measure the text again once the real fonts have arrived */
-    if (document.fonts) document.fonts.ready.then(function () { if (book && !busy && !filmOn()) show(v); });
+    /* set the pages again once the real fonts have arrived */
+    NEXT.bookFonts().then(function () {
+      if (!book || filmOn()) return;
+      dropLeaf();
+      book = NEXT.bookPages(book.project.slug);
+      views = makeViews();
+      show(Math.min(v, views.length - 1));
+      if (playing) setPlaying(true);
+    });
 
     return {
       open: open,

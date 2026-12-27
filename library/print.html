@@ -19,24 +19,30 @@
 <script src="assets/data/films.js"></script>
 <script src="assets/data/team.js"></script>
 <script src="assets/data/books.js"></script>
+<script src="assets/data/content/mini-me.js"></script>
+<script src="assets/data/content/spherex-blink.js"></script>
+<script src="assets/data/content/minilocker.js"></script>
+<script src="assets/data/content/toolforge.js"></script>
+<script src="assets/data/content/next-inc-immersive.js"></script>
+<script src="assets/js/books/flow.js"></script>
 <script src="assets/js/books/pages.js"></script>
 <script>
 (function () {
-  var book = NEXT.bookPages(new URLSearchParams(location.search).get("p"));
-  if (!book) { document.body.textContent = "No such project. Use print.html?p=<slug>"; return; }
-  document.title = book.project.title + " — Next Inc.";
+  var slug = new URLSearchParams(location.search).get("p"), book;
   function draw() {
+    book = NEXT.bookPages(slug);
+    if (!book) { document.body.textContent = "No such project. Use print.html?p=<slug>"; return; }
+    document.title = book.project.title + " — Next Inc.";
     document.body.innerHTML = "";
     book.pages.forEach(function (_, i) {
       var sheet = document.createElement("div");
       sheet.className = "sheet";
+      sheet.id = "bk-p" + i;
       document.body.appendChild(sheet);
       NEXT.renderPage(sheet, book, i);
     });
   }
-  var faces = ["500 16px", "italic 500 16px", "700 16px", "italic 700 16px"]
-    .map(function (f) { return document.fonts.load(f + ' "CMU Serif"'); });
-  Promise.all(faces).then(function () {
+  NEXT.bookFonts().then(function () {
     draw();
     return Promise.all(Array.prototype.map.call(document.images, function (img) {
       return img.complete ? null : new Promise(function (done) { img.addEventListener("load", done); img.addEventListener("error", done); });
